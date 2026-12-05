@@ -106,8 +106,13 @@ def job_state(concept: Concept, now: datetime) -> dict[str, object]:
 # --- Crear ----------------------------------------------------------------------------------
 
 
-def create_concept(db: DbSession, user: User, title: str, now: datetime | None = None) -> Concept:
-    """Guarda el concepto y su trabajo (y el uso del día) en una sola transacción."""
+def create_concept(
+    db: DbSession, user: User, title: str, now: datetime | None = None, source: str = "app"
+) -> Concept:
+    """Guarda el concepto y su trabajo (y el uso del día) en una sola transacción.
+
+    `source` es `app` (la web) o `siri` (el atajo, con token personal).
+    """
     now = now or utcnow()
     title = title.strip()
     if not 1 <= len(title) <= title_max():
@@ -118,7 +123,7 @@ def create_concept(db: DbSession, user: User, title: str, now: datetime | None =
             fields=[{"field": "title", "type": "string_length"}],
         )
     _check_daily_limit(db, user, BUCKET_CREATE, get_settings().daily_concept_limit, now)
-    concept = ConceptRepository(db, user.id).create(title, user.language, "app", now)
+    concept = ConceptRepository(db, user.id).create(title, user.language, source, now)
     RateLimitRepository(db).add(BUCKET_CREATE, str(user.id), now)
     db.commit()
     return concept

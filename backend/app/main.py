@@ -3,7 +3,7 @@ import logging
 from fastapi import APIRouter, FastAPI, HTTPException
 from sqlalchemy import text
 
-from app.api import auth, concepts, internal, me, push, reminders
+from app.api import auth, concepts, internal, me, push, reminders, tokens
 from app.config import get_settings
 from app.db import get_engine
 from app.errors import register_error_handlers
@@ -19,6 +19,7 @@ router.include_router(auth.router)
 router.include_router(me.router)
 router.include_router(concepts.router)
 router.include_router(reminders.router)
+router.include_router(tokens.router)
 router.include_router(push.router)
 router.include_router(internal.router)
 

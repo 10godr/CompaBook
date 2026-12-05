@@ -67,6 +67,16 @@ def new_session_token() -> tuple[str, str]:
     return token, hash_token(token)
 
 
+# Prefijo reconocible: si un token aparece pegado donde no debe, se sabe qué es.
+API_TOKEN_PREFIX = "cb_"
+
+
+def new_api_token() -> tuple[str, str]:
+    """Devuelve (token personal para mostrar una vez, hash para guardar)."""
+    token = API_TOKEN_PREFIX + secrets.token_urlsafe(32)
+    return token, hash_token(token)
+
+
 # --- Códigos por correo -------------------------------------------------------------------
 
 

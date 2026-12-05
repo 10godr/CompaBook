@@ -1,3 +1,4 @@
+from app.repositories.api_tokens import ApiTokenRepository
 from app.repositories.concepts import (
     ConceptAliasRepository,
     ConceptCardRepository,
@@ -22,6 +23,7 @@ from app.repositories.users import AllowedEmailRepository, UserRepository
 
 __all__ = [
     "AllowedEmailRepository",
+    "ApiTokenRepository",
     "ConceptAliasRepository",
     "ConceptCardRepository",
     "ConceptRepository",
