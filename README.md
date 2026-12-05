@@ -4,7 +4,7 @@
 
 Una app web para entender conceptos rápido. Escribes (o le dictas a Siri) algo como «CI/CD», y una IA te explica en tu idioma qué es, para qué sirve y un ejemplo, con 2 videos de YouTube para profundizar. Todo queda guardado en tu Cuaderno, y puedes elegir a qué hora y qué días quieres que te recuerde repasarlo.
 
-Multiusuario, en español e inglés. Publicada en https://compabook.vercel.app (registro por invitación). Hechas las fases 1 a 7 (cuentas, Cuaderno con fichas y videos, recordatorios); faltan Siri (8) y textos legales y publicación (9): ver [`docs/contexto.md`](docs/contexto.md) §11.
+Multiusuario, en español e inglés. Publicada en https://compabook.vercel.app (registro por invitación). Hechas las fases 1 a 8 (cuentas, Cuaderno con fichas y videos, recordatorios, atajo de Siri); faltan los textos legales y la publicación (9): ver [`docs/contexto.md`](docs/contexto.md) §11.
 
 ## Stack
 

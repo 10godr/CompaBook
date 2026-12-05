@@ -104,7 +104,7 @@ export default function SiriTokens() {
       {created ? (
         <div className="stack">
           <p className="alert alert-warning">{t('settings.siri.createdWarning')}</p>
-          <CodeBlock code={created} language={null} />
+          <CodeBlock code={`Bearer ${created}`} language="Authorization" />
           <button type="button" className="btn btn-secondary" onClick={() => setCreated(null)}>
             {t('settings.siri.done')}
           </button>
