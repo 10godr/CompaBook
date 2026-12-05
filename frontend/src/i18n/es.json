@@ -111,6 +111,27 @@
       "denied": "Bloqueaste las notificaciones para CompaBook. Para activarlas, permítelas en los ajustes del navegador o del teléfono.",
       "devices_one": "{{count}} dispositivo recibe tus recordatorios.",
       "devices_other": "{{count}} dispositivos reciben tus recordatorios."
+    },
+    "siri": {
+      "title": "Atajo de Siri",
+      "description": "Crea un token para que el atajo «Añadir a CompaBook» guarde conceptos con la voz.",
+      "guideLink": "Cómo crear el atajo",
+      "name": "Nombre del dispositivo",
+      "nameRequired": "Escribe un nombre para reconocerlo.",
+      "create": "Crear token",
+      "createdWarning": "Cópialo ahora: no se volverá a mostrar. Quien tenga este token puede añadir conceptos a tu Cuaderno, así que no compartas el atajo.",
+      "done": "Ya lo copié",
+      "none": "No tienes ningún token.",
+      "listLabel": "Tus tokens",
+      "createdOn": "Creado el {{date}}",
+      "lastUsed": "usado el {{date}}",
+      "neverUsed": "sin usar",
+      "revoke": "Revocar",
+      "revokeLabel": "Revocar {{name}}",
+      "revokeTitle": "¿Revocar este token?",
+      "revokeText": "El atajo de «{{name}}» dejará de funcionar al instante. No se puede deshacer.",
+      "revoked": "Token revocado",
+      "loadError": "No pudimos cargar tus tokens."
     }
   },
   "languages": {
@@ -200,7 +221,8 @@
       "not_found": "No encontramos ese concepto.",
       "not_retryable": "Este concepto no necesita reintentarse.",
       "push_unavailable": "Las notificaciones no están disponibles ahora mismo.",
-      "no_devices": "Activa las notificaciones en este dispositivo primero."
+      "no_devices": "Activa las notificaciones en este dispositivo primero.",
+      "too_many_tokens": "Ya tienes 5 tokens. Revoca alguno para crear otro."
     }
   },
   "common": {
@@ -245,5 +267,25 @@
     "failed": "No se pudo generar",
     "failedHelp": "Tu concepto está guardado. Inténtalo de nuevo.",
     "retry": "Reintentar"
+  },
+  "siriGuide": {
+    "title": "Crear el atajo de Siri",
+    "intro": "Con este atajo dices «Oye Siri, Añadir a CompaBook», dictas el concepto y queda guardado en tu Cuaderno. La ficha se genera sola en un minuto.",
+    "warning": "El atajo lleva tu token dentro: no lo compartas. Si pierdes el teléfono, revoca el token en Ajustes.",
+    "urlTitle": "Dirección del atajo",
+    "steps": {
+      "open": "Primero crea un token en Ajustes → Atajo de Siri y cópialo. Después abre la app Atajos y pulsa + para crear un atajo nuevo.",
+      "dictate": "Añade la acción «Dictar texto» (Dictate Text).",
+      "request": "Añade la acción «Obtener contenido de URL» (Get Contents of URL) y pega la dirección de arriba. Toca la flecha para ver más opciones y cambia Método a POST.",
+      "headers": "En Encabezados (Headers) añade uno con clave Authorization y valor Bearer seguido de un espacio y tu token: Bearer cb_…",
+      "body": "En Cuerpo de la solicitud (Request Body) elige JSON, añade un campo de tipo Texto con clave text y como valor la variable «Texto dictado».",
+      "value": "Añade la acción «Obtener valor del diccionario» (Get Dictionary Value) y pide el valor de la clave message.",
+      "show": "Añade la acción «Mostrar resultado» (Show Result). Cuando uses el atajo con la voz, Siri leerá la respuesta.",
+      "name": "Ponle de nombre «Añadir a CompaBook»: es la frase que le dirás a Siri."
+    },
+    "useTitle": "Usarlo",
+    "use": "Di «Oye Siri, Añadir a CompaBook» y dicta el concepto, por ejemplo «CI/CD». Siri confirmará que ya está en tu Cuaderno. Escríbelo en cualquier idioma: la ficha sale en el tuyo.",
+    "troubleTitle": "Si no funciona",
+    "trouble": "Si Siri dice que el token no es válido, revisa que el encabezado sea exactamente Bearer, un espacio y el token, o crea uno nuevo. Puedes añadir hasta 30 conceptos por hora con el atajo, dentro de tu límite diario."
   }
 }

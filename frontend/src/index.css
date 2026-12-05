@@ -349,6 +349,52 @@ h2 {
   color-scheme: light dark;
 }
 
+/* Tokens del atajo de Siri */
+.token-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.token-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-top: 1px solid var(--border);
+}
+
+.token-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.token-name {
+  color: var(--text-strong);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.btn-small {
+  min-height: var(--touch-min);
+  padding: 0 var(--space-3);
+  flex-shrink: 0;
+}
+
+/* Guía del atajo */
+.guide-steps {
+  margin: 0;
+  padding-left: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
 .select-small {
   min-height: var(--touch-min);
 }

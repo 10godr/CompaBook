@@ -12,6 +12,7 @@ import Notebook from './pages/Notebook'
 import Register from './pages/Register'
 import ResetPassword from './pages/ResetPassword'
 import Settings from './pages/Settings'
+import SiriGuide from './pages/SiriGuide'
 import Verify from './pages/Verify'
 import Welcome from './pages/Welcome'
 
@@ -39,6 +40,7 @@ function App() {
               <Route path="cuaderno" element={<Notebook />} />
               <Route path="cuaderno/:id" element={<Concept />} />
               <Route path="ajustes" element={<Settings />} />
+              <Route path="ajustes/siri" element={<SiriGuide />} />
             </Route>
           </Route>
 
