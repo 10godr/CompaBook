@@ -321,7 +321,7 @@ Diseño visual: [`design.md`](design.md). Base oscura inspirada en Morphic, adap
 | 6a. Cuaderno + ficha | Crear concepto, ficha con Gemini al momento (sin videos), tablas `concepts`, `concept_cards` y `processing_jobs`, panel de carga por etapas, **Reintentar** manual, búsqueda y eliminación, límite diario ✅ (PR #25 a #29, 2026-10-24). Probada en producción. Ver `docs/cierre-fase-6a.md` |
 | 6b. Cola, videos y fichas compartidas | Reloj de respaldo (`/internal/jobs`) con reintentos automáticos, videos con caché, alias y reutilización de fichas ✅ (PR #30 a #35, 2026-10-25). Probada en producción; falta ver un trabajo largo con el reloj. Ver `docs/cierre-fase-6b.md` | |
 | 7. Recordatorios | Ajustes de hora y días, push, envío desde el reloj. Pruebas en iPhone y en Android | ✅ (PR #37 a #40, 2026-12-05). Probada en producción. Ver `docs/cierre-fase-7.md` |
-| 8. Siri | Tokens personales, endpoint y guía del atajo | |
+| 8. Siri | Tokens personales, endpoint y guía del atajo | ✅ (PR #43 a #45, 2026-12-05). Probada en iPhone. Ver `docs/cierre-fase-8.md` |
 | 9. Legal y publicación | Textos legales es/en, pruebas en Windows e iPhone, despliegue | |
 
 ---

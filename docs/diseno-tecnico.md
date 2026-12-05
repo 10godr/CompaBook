@@ -755,8 +755,8 @@ Borradores en es/en, publicados en `/legal/privacy`, `/legal/cookies` y `/legal/
 - [x] Lo mismo en Android (Chrome, con la PWA instalada y sin instalar). Ver `cierre-fase-7.md`.
 
 **Siri**
-- [ ] Dictar un concepto lo crea y Siri confirma en el idioma del usuario.
-- [ ] Un token revocado devuelve 401.
+- [x] Dictar un concepto lo crea y Siri confirma en el idioma del usuario.
+- [x] Un token revocado devuelve 401.
 
 **Legal**
 - [ ] Las tres páginas existen en es/en y están enlazadas en el registro y el pie de página.

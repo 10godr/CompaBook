@@ -114,12 +114,12 @@
     },
     "siri": {
       "title": "Siri shortcut",
-      "description": "Create a token so the “Add to CompaBook” shortcut can save concepts by voice.",
+      "description": "Create a token so the “Add to Compa Book” shortcut can save concepts by voice.",
       "guideLink": "How to create the shortcut",
       "name": "Device name",
       "nameRequired": "Type a name so you can recognize it.",
       "create": "Create token",
-      "createdWarning": "Copy it now: it won't be shown again. Anyone with this token can add concepts to your Notebook, so don't share the shortcut.",
+      "createdWarning": "Copy it now: it won't be shown again. It's the value of the shortcut's Authorization header. Anyone with it can add concepts to your Notebook, so don't share the shortcut.",
       "done": "I copied it",
       "none": "You don't have any tokens.",
       "listLabel": "Your tokens",
@@ -270,22 +270,26 @@
   },
   "siriGuide": {
     "title": "Create the Siri shortcut",
-    "intro": "With this shortcut you say “Hey Siri, Add to CompaBook”, dictate the concept and it’s saved to your Notebook. The card is generated on its own within a minute.",
+    "intro": "With this shortcut you say “Hey Siri, Add to Compa Book”, dictate the concept and it’s saved to your Notebook. The card is generated on its own within a minute. You set it up once, in about 5 minutes.",
     "warning": "The shortcut contains your token: don't share it. If you lose your phone, revoke the token in Settings.",
-    "urlTitle": "Shortcut address",
     "steps": {
-      "open": "First create a token in Settings → Siri shortcut and copy it. Then open the Shortcuts app and tap + to create a new shortcut.",
-      "dictate": "Add the “Dictate Text” action.",
-      "request": "Add the “Get Contents of URL” action and paste the address above. Tap the arrow to show more options and set Method to POST.",
-      "headers": "Under Headers, add one with key Authorization and value Bearer followed by a space and your token: Bearer cb_…",
-      "body": "Under Request Body choose JSON, add a Text field with key text and set its value to the “Dictated Text” variable.",
-      "value": "Add the “Get Dictionary Value” action and get the value for the key message.",
-      "show": "Add the “Show Result” action. When you run the shortcut by voice, Siri reads the answer aloud.",
-      "name": "Name it “Add to CompaBook”: that’s the phrase you’ll say to Siri."
+      "token": "In Settings → Siri shortcut, tap “Create token” and copy the value shown (it starts with Bearer cb_). It is shown only once.",
+      "dictate": "Open the Shortcuts app, tap + and use the Search bar at the bottom to find and add “Dictate Text”. Tap Language and pick yours: if it stays in another language, it will mishear your concepts.",
+      "request": "Find “Get Contents of URL” and add it below. Paste this address in the URL field (nothing else: if a blue “Dictated Text” bubble slips in, delete it). Tap the action’s arrow and set Method to POST.",
+      "headers": "Under Headers tap “Add new header”. Paste Authorization as the key and what you copied in step 1 (Bearer cb_…) as the value. Delete any empty row with the red –.",
+      "body": "Under Request Body choose JSON and tap “Add new field” → Text. Paste text as the key. Don’t type the value: tap “Dictated Text” in the variables bar above the keyboard. It must look like a blue bubble with a microphone, not white text.",
+      "value": "Find “Get Dictionary Value” and add it. Tap the key and paste message.",
+      "show": "Find “Show Result” and add it at the end: with “Hey Siri”, Siri reads you the answer. If you want it spoken aloud also when you tap ▶, use “Speak Text” instead.",
+      "name": "At the top, tap the shortcut’s name → Rename and paste this name. “Compa Book” goes as two words because that’s how Siri writes it; joined, it can’t find it."
     },
     "useTitle": "Using it",
-    "use": "Say “Hey Siri, Add to CompaBook” and dictate the concept, for example “CI/CD”. Siri will confirm it’s in your Notebook. Say it in any language: the card comes out in yours.",
+    "use": "Say “Hey Siri, {{name}}”. When Siri is listening, say only the concept, for example “Docker”, and wait for the pause. If you open Siri with the side button, don’t say “Hey Siri”: say “{{name}}” right away. To test without voice, tap ▶ in the Shortcuts app.",
     "troubleTitle": "If it doesn’t work",
-    "trouble": "If Siri says the token is invalid, check that the header is exactly Bearer, a space and the token, or create a new one. You can add up to 30 concepts per hour with the shortcut, within your daily limit."
+    "trouble": {
+      "notFound": "Siri says it can’t help: the shortcut’s name doesn’t match what it heard. Rename it exactly “{{name}}” or use something simpler, like “Save concept”.",
+      "literal": "“Dictated Text” gets saved instead of your concept: in step 5 the value was typed by hand. Delete it and pick the variable (blue bubble).",
+      "token": "Siri says the token is invalid: check the header value is Bearer, a space and the token, or create a new one.",
+      "limit": "You can add up to 30 concepts per hour with the shortcut, within your daily limit."
+    }
   }
 }

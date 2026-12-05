@@ -37,13 +37,13 @@ describe('Atajo de Siri en Ajustes', () => {
     const { user } = renderApp('/ajustes')
     const box = await card()
     await user.click(within(box).getByRole('button', { name: 'Crear token' }))
-    expect(await within(box).findByText(SECRET)).toBeInTheDocument()
+    expect(await within(box).findByText(`Bearer ${SECRET}`)).toBeInTheDocument()
     expect(within(box).getByText(/no se volverá a mostrar/)).toBeInTheDocument()
     expect(calls.find((call) => call.method === 'POST')?.body).toEqual({ name: 'iPhone' })
     expect(await within(box).findByText('iPhone')).toBeInTheDocument()
 
     await user.click(within(box).getByRole('button', { name: 'Ya lo copié' }))
-    expect(within(box).queryByText(SECRET)).not.toBeInTheDocument()
+    expect(within(box).queryByText(`Bearer ${SECRET}`)).not.toBeInTheDocument()
   })
 
   it('sin nombre no llama a la API', async () => {
@@ -120,8 +120,13 @@ describe('guía del atajo', () => {
     renderApp('/ajustes/siri')
     expect(await screen.findByRole('heading', { name: 'Crear el atajo de Siri' })).toBeInTheDocument()
     expect(screen.getByText(`${window.location.origin}/api/v1/siri/concepts`)).toBeInTheDocument()
-    expect(screen.getAllByRole('listitem')).toHaveLength(8)
+    expect(screen.getAllByRole('listitem')).toHaveLength(8 + 4)
     expect(screen.getByText(/no lo compartas/)).toBeInTheDocument()
+    // Cada valor que se pega tiene su botón Copiar, incluido el nombre que Siri reconoce.
+    for (const value of ['Authorization', 'text', 'message', 'Añadir a Compa Book']) {
+      expect(screen.getByText(value, { selector: 'code' })).toBeInTheDocument()
+    }
+    expect(screen.getAllByRole('button', { name: 'Copiar' })).toHaveLength(5)
   })
 
   it('sin sesión lleva a la bienvenida', async () => {
