@@ -129,7 +129,7 @@ describe('guía del atajo', () => {
     expect(screen.getAllByRole('button', { name: 'Copiar' })).toHaveLength(5)
     expect(screen.getByRole('link', { name: /Añadir atajo/ })).toHaveAttribute(
       'href',
-      'https://www.icloud.com/shortcuts/359f0de0615b44cb9ae38b46505becc8',
+      'https://www.icloud.com/shortcuts/7c4b8261912f4cafbb8138fab4f6567f',
     )
   })
 
