@@ -6,7 +6,7 @@ import CodeBlock from '../components/CodeBlock'
 
 export const SHORTCUT_NAME = 'Añadir a Compa Book'
 // Atajo ya hecho, compartido por iCloud. Al instalarlo, iOS pide el token (pregunta de importación).
-export const SHORTCUT_URL = 'https://www.icloud.com/shortcuts/359f0de0615b44cb9ae38b46505becc8'
+export const SHORTCUT_URL = 'https://www.icloud.com/shortcuts/7c4b8261912f4cafbb8138fab4f6567f'
 
 // Cada paso con lo que hay que copiar tal cual. El nombre del atajo va con «Compa Book»
 // separado porque así lo transcribe Siri; junto no lo encuentra (probado en iPhone, 12/2026).
