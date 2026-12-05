@@ -12,7 +12,7 @@ function reminders(extra: Record<string, unknown> = {}) {
   }
 }
 
-const session = { 'GET /me': { body: { user: ANA } } }
+const session = { 'GET /me': { body: { user: ANA } }, 'GET /tokens': { body: { items: [] } } }
 
 function makeSubscription() {
   return {

@@ -6,6 +6,7 @@ import { renderApp } from '../test/render'
 
 const session = {
   'GET /me': { body: { user: ANA } },
+  'GET /tokens': { body: { items: [] } },
   'GET /reminders': {
     body: { enabled: false, local_time: '20:00', weekdays: [1, 2, 3, 4, 5, 6, 7], timezone: ANA.timezone, devices: 0 },
   },

@@ -111,6 +111,27 @@
       "denied": "You blocked notifications for CompaBook. To turn them on, allow them in your browser or phone settings.",
       "devices_one": "{{count}} device gets your reminders.",
       "devices_other": "{{count}} devices get your reminders."
+    },
+    "siri": {
+      "title": "Siri shortcut",
+      "description": "Create a token so the “Add to CompaBook” shortcut can save concepts by voice.",
+      "guideLink": "How to create the shortcut",
+      "name": "Device name",
+      "nameRequired": "Type a name so you can recognize it.",
+      "create": "Create token",
+      "createdWarning": "Copy it now: it won't be shown again. Anyone with this token can add concepts to your Notebook, so don't share the shortcut.",
+      "done": "I copied it",
+      "none": "You don't have any tokens.",
+      "listLabel": "Your tokens",
+      "createdOn": "Created {{date}}",
+      "lastUsed": "used {{date}}",
+      "neverUsed": "never used",
+      "revoke": "Revoke",
+      "revokeLabel": "Revoke {{name}}",
+      "revokeTitle": "Revoke this token?",
+      "revokeText": "The “{{name}}” shortcut will stop working right away. This can't be undone.",
+      "revoked": "Token revoked",
+      "loadError": "We couldn't load your tokens."
     }
   },
   "languages": {
@@ -200,7 +221,8 @@
       "not_found": "We couldn't find that concept.",
       "not_retryable": "This concept doesn't need a retry.",
       "push_unavailable": "Notifications aren't available right now.",
-      "no_devices": "Turn on notifications on this device first."
+      "no_devices": "Turn on notifications on this device first.",
+      "too_many_tokens": "You already have 5 tokens. Revoke one to create another."
     }
   },
   "common": {
@@ -245,5 +267,25 @@
     "failed": "Couldn't generate",
     "failedHelp": "Your concept is saved. Try again.",
     "retry": "Retry"
+  },
+  "siriGuide": {
+    "title": "Create the Siri shortcut",
+    "intro": "With this shortcut you say “Hey Siri, Add to CompaBook”, dictate the concept and it’s saved to your Notebook. The card is generated on its own within a minute.",
+    "warning": "The shortcut contains your token: don't share it. If you lose your phone, revoke the token in Settings.",
+    "urlTitle": "Shortcut address",
+    "steps": {
+      "open": "First create a token in Settings → Siri shortcut and copy it. Then open the Shortcuts app and tap + to create a new shortcut.",
+      "dictate": "Add the “Dictate Text” action.",
+      "request": "Add the “Get Contents of URL” action and paste the address above. Tap the arrow to show more options and set Method to POST.",
+      "headers": "Under Headers, add one with key Authorization and value Bearer followed by a space and your token: Bearer cb_…",
+      "body": "Under Request Body choose JSON, add a Text field with key text and set its value to the “Dictated Text” variable.",
+      "value": "Add the “Get Dictionary Value” action and get the value for the key message.",
+      "show": "Add the “Show Result” action. When you run the shortcut by voice, Siri reads the answer aloud.",
+      "name": "Name it “Add to CompaBook”: that’s the phrase you’ll say to Siri."
+    },
+    "useTitle": "Using it",
+    "use": "Say “Hey Siri, Add to CompaBook” and dictate the concept, for example “CI/CD”. Siri will confirm it’s in your Notebook. Say it in any language: the card comes out in yours.",
+    "troubleTitle": "If it doesn’t work",
+    "trouble": "If Siri says the token is invalid, check that the header is exactly Bearer, a space and the token, or create a new one. You can add up to 30 concepts per hour with the shortcut, within your daily limit."
   }
 }
