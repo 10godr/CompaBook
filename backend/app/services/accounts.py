@@ -13,6 +13,7 @@ from app.errors import ApiError
 from app.models import EmailCode, User
 from app.repositories import (
     AllowedEmailRepository,
+    ApiTokenRepository,
     EmailCodeRepository,
     RateLimitRepository,
     SessionRepository,
@@ -368,6 +369,8 @@ def reset_password(
     _consume_code(db, user, PURPOSE_RESET, code, now)
     user.password_hash = security.hash_password(new_password)
     SessionRepository(db, user.id).revoke_all()
+    # Quien recupera la cuenta corta también los tokens: un intruso pudo crear alguno.
+    ApiTokenRepository(db, user.id).revoke_all(now)
     db.commit()
 
 
