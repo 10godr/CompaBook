@@ -1,7 +1,7 @@
 export type ThemePreference = 'system' | 'dark' | 'light'
 
 const STORAGE_KEY = 'cb_theme'
-const THEME_COLORS = { dark: '#000000', light: '#ffffff' }
+const THEME_COLORS = { dark: '#0b0b0c', light: '#ffffff' }
 
 export function getThemePreference(): ThemePreference {
   const stored = localStorage.getItem(STORAGE_KEY)

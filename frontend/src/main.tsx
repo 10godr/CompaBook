@@ -1,7 +1,4 @@
-import '@fontsource/inter/400.css'
-import '@fontsource/inter/500.css'
-import '@fontsource/inter/600.css'
-import '@fontsource/inter/700.css'
+import '@fontsource-variable/figtree'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './i18n'
@@ -16,3 +13,14 @@ createRoot(document.getElementById('root')!).render(
     <App />
   </StrictMode>,
 )
+
+// La pantalla de carga se queda lo justo para verse completa y luego se funde con la app.
+const splash = document.getElementById('splash')
+if (splash) {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  const wait = Math.max(0, (reduced ? 150 : 1300) - performance.now())
+  setTimeout(() => {
+    splash.classList.add('done')
+    setTimeout(() => splash.remove(), 600)
+  }, wait)
+}

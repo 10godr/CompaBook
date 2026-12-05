@@ -4,14 +4,44 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#0b0b0c" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="CompaBook" />
     <title>CompaBook</title>
+    <script>
+      // Tema antes de pintar, para que la pantalla de carga no parpadee.
+      try {
+        var t = localStorage.getItem('cb_theme')
+        if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t)
+      } catch (e) {}
+    </script>
+    <style>
+      /* Pantalla de carga inicial (design.md §8). Va aquí para verse antes de que cargue la app. */
+      #splash { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: #0b0b0c; color: #f5f5f4; transition: opacity 0.5s ease, filter 0.5s ease, visibility 0s linear 0.5s; }
+      @media (prefers-color-scheme: light) { :root:not([data-theme='dark']) #splash { background: #fff; color: #0b0b0c; } }
+      :root[data-theme='light'] #splash { background: #fff; color: #0b0b0c; }
+      #splash .in { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+      #splash svg { width: 84px; height: 84px; animation: sp-pop 0.7s cubic-bezier(0.23, 1, 0.32, 1) both; }
+      #splash .name { font: 700 28px/1 'Figtree Variable', system-ui, sans-serif; letter-spacing: -0.025em; clip-path: inset(0 100% 0 0); animation: sp-reveal 0.7s cubic-bezier(0.23, 1, 0.32, 1) 0.35s forwards; }
+      #splash .track { width: 120px; height: 3px; border-radius: 3px; background: rgba(128, 128, 128, 0.25); overflow: hidden; }
+      #splash .track i { display: block; height: 100%; background: #fe5101; transform-origin: left; animation: sp-load 1.3s cubic-bezier(0.23, 1, 0.32, 1) 0.2s both; }
+      #splash.done { opacity: 0; filter: blur(8px); visibility: hidden; }
+      @keyframes sp-pop { from { opacity: 0; transform: scale(0.8) rotate(-12deg); filter: blur(6px); } }
+      @keyframes sp-reveal { to { clip-path: inset(0 0 0 0); } }
+      @keyframes sp-load { from { transform: scaleX(0); } }
+      @media (prefers-reduced-motion: reduce) { #splash svg, #splash .name, #splash .track i { animation: none; clip-path: none; } }
+    </style>
   </head>
   <body>
+    <div id="splash" aria-hidden="true">
+      <div class="in">
+        <svg viewBox="0 0 64 64"><defs><linearGradient id="sp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8a3d"/><stop offset="1" stop-color="#fe5101"/></linearGradient></defs><path d="M50 16 A24 24 0 1 0 50 48" fill="none" stroke="url(#sp)" stroke-width="9" stroke-linecap="round"/><g fill="currentColor"><circle cx="28" cy="25" r="4.6"/><rect x="22" y="31" width="12" height="18" rx="6"/><circle cx="39.5" cy="28" r="4.2"/><rect x="34" y="34" width="11" height="15" rx="5.5"/></g><path d="M29 37 Q36 31 43 36.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>
+        <span class="name">CompaBook</span>
+        <div class="track"><i></i></div>
+      </div>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
