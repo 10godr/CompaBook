@@ -7,7 +7,7 @@ Cerrada el 2026-12-05. Entregada en los PR #43 (backend), #44 (Ajustes y guía) 
 - **Tokens personales** (`api_tokens`, migración 0006, RLS sin políticas): solo se guarda el hash. Se crean, listan y revocan en **Ajustes → Atajo de Siri**. El valor se muestra una vez, ya como `Bearer cb_…`, que es lo que se pega en la cabecera del atajo.
 - **`POST /api/v1/siri/concepts`** con `Authorization: Bearer`: guarda el concepto (`source = siri`) en cola y responde siempre `{ message }` para que Siri lo lea, también en los errores.
 - **Atajo ya hecho** (PR #46): enlace de iCloud con pregunta de importación; al instalarlo, iOS pide el token. La guía empieza por «Instalarlo en 3 pasos» con el botón «Añadir atajo». La pregunta se borraba sola al crearla; se arregló reiniciando el iPhone. El primer enlace llevaba dos cabeceras vacías y iOS cortaba la conexión («The network connection was lost»); se volvió a compartir sin ellas (PR #47).
-- **Guía** en `/ajustes/siri` (es/en), plegada como «Crearlo a mano»: 8 pasos, cada valor con su botón Copiar (URL, `Authorization`, `text`, `message` y el nombre del atajo), cómo usarlo y qué hacer si falla.
+- **Guía** en `/ajustes/siri` (es/en), con la instalación rápida, cómo usarlo y qué hacer si falla. La versión manual (8 pasos con botones Copiar) se quitó el 2026-12-05 a petición de Seven.
 
 ### Decisiones
 

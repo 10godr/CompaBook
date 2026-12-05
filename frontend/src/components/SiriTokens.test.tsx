@@ -115,18 +115,13 @@ describe('Atajo de Siri en Ajustes', () => {
 })
 
 describe('guía del atajo', () => {
-  it('enseña la dirección del propio dominio y los pasos', async () => {
+  it('enseña la instalación rápida con el enlace del atajo', async () => {
     mockApi(base)
     renderApp('/ajustes/siri')
     expect(await screen.findByRole('heading', { name: 'Crear el atajo de Siri' })).toBeInTheDocument()
-    expect(screen.getByText(`${window.location.origin}/api/v1/siri/concepts`)).toBeInTheDocument()
-    expect(screen.getAllByRole('listitem')).toHaveLength(3 + 8 + 4)
+    expect(screen.getAllByRole('listitem')).toHaveLength(3 + 3)
     expect(screen.getByText(/no lo compartas/)).toBeInTheDocument()
-    // Cada valor que se pega tiene su botón Copiar, incluido el nombre que Siri reconoce.
-    for (const value of ['Authorization', 'text', 'message', 'Añadir a Compa Book']) {
-      expect(screen.getByText(value, { selector: 'code' })).toBeInTheDocument()
-    }
-    expect(screen.getAllByRole('button', { name: 'Copiar' })).toHaveLength(5)
+    expect(screen.queryByText('Crearlo a mano')).not.toBeInTheDocument()
     expect(screen.getByRole('link', { name: /Añadir atajo/ })).toHaveAttribute(
       'href',
       'https://www.icloud.com/shortcuts/7c4b8261912f4cafbb8138fab4f6567f',

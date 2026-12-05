@@ -272,22 +272,11 @@
     "title": "Crear el atajo de Siri",
     "intro": "Con este atajo dices «Oye Siri, Añadir a Compa Book», dictas el concepto y queda guardado en tu Cuaderno. La ficha se genera sola en un minuto. Solo funciona en iPhone y iPad.",
     "warning": "El atajo lleva tu token dentro: no lo compartas. Si pierdes el teléfono, revoca el token en Ajustes.",
-    "steps": {
-      "token": "En Ajustes → Atajo de Siri pulsa «Crear token» y copia el valor que aparece (empieza por Bearer cb_). Solo se muestra una vez.",
-      "dictate": "Abre la app Atajos, pulsa + y, en la barra Buscar de abajo, busca «Dictar texto» y añádela. Toca Idioma y elige Español: si se queda en inglés, entenderá mal tus conceptos.",
-      "request": "Busca «Obtener contenido de URL» y añádela debajo. En el campo URL pega esta dirección (nada más: si se cuela una burbuja azul de «Texto dictado», bórrala). Toca la flechita de la acción y cambia Método a POST.",
-      "headers": "En Cabeceras pulsa «Añadir nueva cabecera». En la clave pega Authorization y en el valor pega lo que copiaste en el paso 1 (Bearer cb_…). Borra con el – rojo cualquier fila vacía.",
-      "body": "En Cuerpo de la solicitud elige JSON y pulsa «Añadir nuevo campo» → Texto. En la clave pega text. En el valor no escribas nada: toca «Texto dictado» en la barra de variables, encima del teclado. Debe quedar como una burbuja azul con un micrófono, no como texto blanco.",
-      "value": "Busca «Obtener valor del diccionario» y añádela. Toca la clave y pega message.",
-      "show": "Busca «Mostrar resultado» y añádela al final: con «Oye Siri», Siri te lee la respuesta. Si quieres que la diga en voz alta también al pulsar ▶, usa «Leer texto» en su lugar.",
-      "name": "Arriba, toca el nombre del atajo → Renombrar y pega este nombre. Va con «Compa Book» separado porque así lo escribe Siri; junto no lo encuentra."
-    },
     "useTitle": "Usarlo",
     "use": "Di «Oye Siri, {{name}}». Cuando Siri te escuche, di solo el concepto, por ejemplo «Docker», y espera la pausa. Si abres Siri con el botón lateral, no digas «Oye Siri»: di directamente «{{name}}». Para probarlo sin voz, pulsa ▶ en la app Atajos.",
     "troubleTitle": "Si no funciona",
     "trouble": {
       "notFound": "Siri dice que no puede ayudarte: el nombre del atajo no coincide con lo que entendió. Renómbralo exactamente «{{name}}» o usa uno más simple, como «Guardar concepto».",
-      "literal": "Se guarda «Texto dictado» en vez de tu concepto: en el paso 5 el valor quedó escrito a mano. Bórralo y elige la variable (burbuja azul).",
       "token": "Siri dice que el token no es válido: revisa que el valor de la cabecera sea Bearer, un espacio y el token, o crea uno nuevo.",
       "limit": "Puedes añadir hasta 30 conceptos por hora con el atajo, dentro de tu límite diario."
     },
@@ -298,8 +287,6 @@
       "token": "Vuelve a Ajustes, crea un token y pulsa Copiar.",
       "add": "Desde el iPhone, toca «Añadir atajo». Se abre la app Atajos: pulsa «Añadir atajo» abajo.",
       "paste": "Cuando te pida el token, pega lo que copiaste (empieza por Bearer cb_) y listo."
-    },
-    "manualTitle": "Crearlo a mano",
-    "manualIntro": "Solo si el enlace no te funciona. Se monta una vez, en unos 5 minutos."
+    }
   }
 }
