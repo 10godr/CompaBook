@@ -4,7 +4,12 @@ import { describe, expect, it } from 'vitest'
 import { ANA, apiError, mockApi } from '../test/mockApi'
 import { renderApp } from '../test/render'
 
-const session = { 'GET /me': { body: { user: ANA } } }
+const session = {
+  'GET /me': { body: { user: ANA } },
+  'GET /reminders': {
+    body: { enabled: false, local_time: '20:00', weekdays: [1, 2, 3, 4, 5, 6, 7], timezone: ANA.timezone, devices: 0 },
+  },
+}
 const pathname = () => window.location.pathname
 const posts = (calls: ReturnType<typeof mockApi>) => calls.filter((call) => call.method !== 'GET')
 

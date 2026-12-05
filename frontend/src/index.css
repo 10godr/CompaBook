@@ -331,6 +331,48 @@ h2 {
   font: inherit;
 }
 
+/* Recordatorios (design.md §7): chips redondos de los días y hora nativa. */
+.days {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.day-chips {
+  display: flex;
+  gap: var(--space-2);
+}
+
+/* Hasta 44px (--touch-min); en pantallas estrechas se encogen para caber en una fila. */
+.day-chip {
+  flex: 1 1 0;
+  max-width: var(--touch-min);
+  aspect-ratio: 1;
+  padding: 0;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-control);
+  background: transparent;
+  color: var(--text-strong);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 150ms ease-out, border-color 150ms ease-out, transform 150ms ease-out;
+}
+
+.day-chip[aria-pressed='true'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.day-chip:active {
+  transform: scale(0.97);
+}
+
+.input-time {
+  color-scheme: light dark;
+}
+
 .select-small {
   min-height: var(--touch-min);
 }

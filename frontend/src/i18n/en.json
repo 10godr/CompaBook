@@ -64,6 +64,53 @@
       "confirmText": "Your account and all your data will be permanently deleted. Enter your password to confirm.",
       "confirm": "Delete account",
       "cancel": "Cancel"
+    },
+    "reminders": {
+      "title": "Reminders",
+      "description": "We'll remind you to review a concept from your Notebook at the time and on the days you choose.",
+      "enabled": "Remind me to review",
+      "time": "Time",
+      "days": "Days",
+      "dayInitials": {
+        "1": "M",
+        "2": "T",
+        "3": "W",
+        "4": "T",
+        "5": "F",
+        "6": "S",
+        "7": "S"
+      },
+      "dayNames": {
+        "1": "Monday",
+        "2": "Tuesday",
+        "3": "Wednesday",
+        "4": "Thursday",
+        "5": "Friday",
+        "6": "Saturday",
+        "7": "Sunday"
+      },
+      "save": "Save reminders",
+      "saved": "Reminders saved",
+      "noDays": "Choose at least one day.",
+      "noDevices": "To get them, turn on notifications on this device.",
+      "loadError": "We couldn't load your reminders."
+    },
+    "notifications": {
+      "title": "Notifications",
+      "off": "Notifications are off on this device.",
+      "on": "This device gets your reminders.",
+      "activate": "Turn on notifications",
+      "deactivate": "Turn off on this device",
+      "test": "Send a test notification",
+      "activated": "Notifications turned on",
+      "deactivated": "Notifications turned off on this device",
+      "testSent": "Test notification sent",
+      "testFailed": "The notification didn't reach this device. Turn notifications off and on again.",
+      "needs_install": "On iPhone and iPad, first add CompaBook to your Home Screen (Share → Add to Home Screen) and open it from there. Requires iOS 16.4 or later.",
+      "unsupported": "This browser doesn't support notifications.",
+      "denied": "You blocked notifications for CompaBook. To turn them on, allow them in your browser or phone settings.",
+      "devices_one": "{{count}} device gets your reminders.",
+      "devices_other": "{{count}} devices get your reminders."
     }
   },
   "languages": {
@@ -151,7 +198,9 @@
       "codeIncomplete": "Enter all 6 digits of the code.",
       "daily_limit_reached": "You've reached today's concept limit. You can add more tomorrow.",
       "not_found": "We couldn't find that concept.",
-      "not_retryable": "This concept doesn't need a retry."
+      "not_retryable": "This concept doesn't need a retry.",
+      "push_unavailable": "Notifications aren't available right now.",
+      "no_devices": "Turn on notifications on this device first."
     }
   },
   "common": {
