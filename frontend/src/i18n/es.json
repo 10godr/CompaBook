@@ -270,7 +270,7 @@
   },
   "siriGuide": {
     "title": "Crear el atajo de Siri",
-    "intro": "Con este atajo dices «Oye Siri, Añadir a Compa Book», dictas el concepto y queda guardado en tu Cuaderno. La ficha se genera sola en un minuto. Se monta una vez, en unos 5 minutos.",
+    "intro": "Con este atajo dices «Oye Siri, Añadir a Compa Book», dictas el concepto y queda guardado en tu Cuaderno. La ficha se genera sola en un minuto. Solo funciona en iPhone y iPad.",
     "warning": "El atajo lleva tu token dentro: no lo compartas. Si pierdes el teléfono, revoca el token en Ajustes.",
     "steps": {
       "token": "En Ajustes → Atajo de Siri pulsa «Crear token» y copia el valor que aparece (empieza por Bearer cb_). Solo se muestra una vez.",
@@ -290,6 +290,16 @@
       "literal": "Se guarda «Texto dictado» en vez de tu concepto: en el paso 5 el valor quedó escrito a mano. Bórralo y elige la variable (burbuja azul).",
       "token": "Siri dice que el token no es válido: revisa que el valor de la cabecera sea Bearer, un espacio y el token, o crea uno nuevo.",
       "limit": "Puedes añadir hasta 30 conceptos por hora con el atajo, dentro de tu límite diario."
-    }
+    },
+    "quickTitle": "Instalarlo en 3 pasos",
+    "addShortcut": "Añadir atajo",
+    "newTab": "(se abre en otra pestaña)",
+    "quick": {
+      "token": "Vuelve a Ajustes, crea un token y pulsa Copiar.",
+      "add": "Desde el iPhone, toca «Añadir atajo». Se abre la app Atajos: pulsa «Añadir atajo» abajo.",
+      "paste": "Cuando te pida el token, pega lo que copiaste (empieza por Bearer cb_) y listo."
+    },
+    "manualTitle": "Crearlo a mano",
+    "manualIntro": "Solo si el enlace no te funciona. Se monta una vez, en unos 5 minutos."
   }
 }

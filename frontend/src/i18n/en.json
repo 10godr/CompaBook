@@ -270,7 +270,7 @@
   },
   "siriGuide": {
     "title": "Create the Siri shortcut",
-    "intro": "With this shortcut you say “Hey Siri, Add to Compa Book”, dictate the concept and it’s saved to your Notebook. The card is generated on its own within a minute. You set it up once, in about 5 minutes.",
+    "intro": "With this shortcut you say “Hey Siri, Add to Compa Book”, dictate the concept and it’s saved to your Notebook. The card is generated on its own within a minute. iPhone and iPad only.",
     "warning": "The shortcut contains your token: don't share it. If you lose your phone, revoke the token in Settings.",
     "steps": {
       "token": "In Settings → Siri shortcut, tap “Create token” and copy the value shown (it starts with Bearer cb_). It is shown only once.",
@@ -290,6 +290,16 @@
       "literal": "“Dictated Text” gets saved instead of your concept: in step 5 the value was typed by hand. Delete it and pick the variable (blue bubble).",
       "token": "Siri says the token is invalid: check the header value is Bearer, a space and the token, or create a new one.",
       "limit": "You can add up to 30 concepts per hour with the shortcut, within your daily limit."
-    }
+    },
+    "quickTitle": "Install it in 3 steps",
+    "addShortcut": "Add shortcut",
+    "newTab": "(opens in a new tab)",
+    "quick": {
+      "token": "Go back to Settings, create a token and tap Copy.",
+      "add": "On your iPhone, tap “Add shortcut”. The Shortcuts app opens: tap “Add Shortcut” at the bottom.",
+      "paste": "When it asks for the token, paste what you copied (it starts with Bearer cb_) and you’re done."
+    },
+    "manualTitle": "Build it by hand",
+    "manualIntro": "Only if the link doesn’t work for you. You set it up once, in about 5 minutes."
   }
 }
