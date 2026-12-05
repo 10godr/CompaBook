@@ -1,6 +1,6 @@
 # Cierre de la Fase 7: recordatorios
 
-Cerrada el 2026-12-05. Entregada en los PR #37 a #40. Probada en producción por Seven el 2026-12-05 («funcionan los reminders»; sin detalle por paso ni por dispositivo).
+Cerrada el 2026-12-05. Entregada en los PR #37 a #40. Probada en producción por Seven el 2026-12-05 en iPhone y en Android: llega el aviso y al tocarlo abre el concepto.
 
 ## Qué entrega
 
@@ -30,12 +30,11 @@ Cerrada el 2026-12-05. Entregada en los PR #37 a #40. Probada en producción por
 
 | Criterio | Estado |
 |---|---|
-| Elegir hora y días; la notificación llega en el iPhone con un margen de ±2 minutos | ✅ Reportado por Seven («funcionan»); falta anotar el modelo y la versión de iOS |
+| Elegir hora y días; la notificación llega en el iPhone con un margen de ±2 minutos | ✅ Reportado por Seven (no se anotó el modelo ni la versión de iOS) |
 | No llega en días no elegidos, ni dos veces el mismo día, ni con el Cuaderno vacío, ni fuera de la ventana | ✅ Con pruebas automáticas del reloj (PR #39); no se forzó en producción |
-| Tocarla abre el concepto sugerido | Sin anotar por separado: comprobarlo al probar Android |
-| Lo mismo en Android (Chrome, instalada y sin instalar) | Pendiente de anotar |
+| Tocarla abre el concepto sugerido | ✅ iPhone y Android |
+| Lo mismo en Android (Chrome, instalada y sin instalar) | ✅ Reportado por Seven; no se anotó si fue con la app instalada, sin instalar o ambas |
 
 ## Pendientes
 
-- Anotar en qué dispositivos se probó (iPhone y Android) y marcar los criterios en `diseno-tecnico.md`.
 - **Siguiente:** Fase 8 (Siri: tokens personales, endpoint y guía del atajo). Los tokens sirven también para el MCP de CompaBook.
