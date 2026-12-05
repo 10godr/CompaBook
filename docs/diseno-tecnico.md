@@ -749,10 +749,10 @@ Borradores en es/en, publicados en `/legal/privacy`, `/legal/cookies` y `/legal/
 - [ ] Búsqueda y eliminación en el Cuaderno.
 
 **Recordatorios**
-- [ ] Elegir hora y días; la notificación llega en el iPhone (PWA instalada) con un margen de ±2 minutos.
-- [ ] No llega en días no elegidos, ni dos veces el mismo día, ni con el Cuaderno vacío, ni fuera de la ventana de 2 h.
-- [ ] Tocarla abre el concepto sugerido.
-- [ ] Lo mismo en Android (Chrome, con la PWA instalada y sin instalar).
+- [x] Elegir hora y días; la notificación llega en el iPhone (PWA instalada) con un margen de ±2 minutos.
+- [x] No llega en días no elegidos, ni dos veces el mismo día, ni con el Cuaderno vacío, ni fuera de la ventana de 2 h (con pruebas automáticas del reloj).
+- [x] Tocarla abre el concepto sugerido.
+- [x] Lo mismo en Android (Chrome, con la PWA instalada y sin instalar). Ver `cierre-fase-7.md`.
 
 **Siri**
 - [ ] Dictar un concepto lo crea y Siri confirma en el idioma del usuario.
