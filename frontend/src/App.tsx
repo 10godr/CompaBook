@@ -9,8 +9,6 @@ import ForgotPassword from './pages/ForgotPassword'
 import Home from './pages/Home'
 import Login from './pages/Login'
 import Notebook from './pages/Notebook'
-import PruebaCookie from './pages/PruebaCookie'
-import PruebaPush from './pages/PruebaPush'
 import Register from './pages/Register'
 import ResetPassword from './pages/ResetPassword'
 import Settings from './pages/Settings'
@@ -42,12 +40,6 @@ function App() {
               <Route path="cuaderno/:id" element={<Concept />} />
               <Route path="ajustes" element={<Settings />} />
             </Route>
-          </Route>
-
-          {/* Temporal (Fase 4): pruebas de cookie y push, accesibles con o sin sesión. */}
-          <Route element={<Layout />}>
-            <Route path="prueba-cookie" element={<PruebaCookie />} />
-            <Route path="prueba-push" element={<PruebaPush />} />
           </Route>
 
           <Route path="*" element={<Navigate to="/" replace />} />

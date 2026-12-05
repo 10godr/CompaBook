@@ -1,23 +1,12 @@
 import { screen, waitFor, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 
-import { ANA, apiError, mockApi } from '../test/mockApi'
+import { apiError, mockApi } from '../test/mockApi'
 import { detail, me, page, summary } from '../test/concepts'
 import { renderApp } from '../test/render'
 
 const pathname = () => window.location.pathname
 const nobody = page([])
-
-// Guardia de la prueba H de la cookie (docs/pruebas-riesgo.md): con la sesión abierta, la app
-// instalada abre en Inicio y no tiene barra de direcciones, así que el enlace tiene que estar.
-describe('Inicio (temporal, Fase 4)', () => {
-  it('con sesión, enlaza a las pruebas de cookie y de push', async () => {
-    mockApi({ 'GET /me': { body: { user: ANA } } })
-    renderApp('/')
-    expect(await screen.findByRole('link', { name: 'Prueba de cookie' })).toHaveAttribute('href', '/prueba-cookie')
-    expect(screen.getByRole('link', { name: 'Prueba de push' })).toHaveAttribute('href', '/prueba-push')
-  })
-})
 
 describe('Inicio: añadir un concepto', () => {
   it('muestra el campo, el uso del día y los últimos conceptos', async () => {

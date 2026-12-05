@@ -36,13 +36,6 @@ describe('guardas de ruta', () => {
     await homeHeading()
     expect(pathname()).toBe('/bienvenida')
   })
-
-  it('las pruebas temporales de la Fase 4 se ven sin sesión', async () => {
-    mockApi(anonymous)
-    renderApp('/prueba-cookie')
-    expect(await screen.findByRole('heading', { name: 'Prueba de cookie' })).toBeInTheDocument()
-    expect(pathname()).toBe('/prueba-cookie')
-  })
 })
 
 describe('bienvenida', () => {
