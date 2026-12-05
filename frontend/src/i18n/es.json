@@ -64,6 +64,53 @@
       "confirmText": "Se borrarán tu cuenta y todos tus datos de forma definitiva. Escribe tu contraseña para confirmar.",
       "confirm": "Eliminar cuenta",
       "cancel": "Cancelar"
+    },
+    "reminders": {
+      "title": "Recordatorios",
+      "description": "Te avisamos para repasar un concepto de tu Cuaderno a la hora y los días que elijas.",
+      "enabled": "Recordarme repasar",
+      "time": "Hora",
+      "days": "Días",
+      "dayInitials": {
+        "1": "L",
+        "2": "M",
+        "3": "X",
+        "4": "J",
+        "5": "V",
+        "6": "S",
+        "7": "D"
+      },
+      "dayNames": {
+        "1": "Lunes",
+        "2": "Martes",
+        "3": "Miércoles",
+        "4": "Jueves",
+        "5": "Viernes",
+        "6": "Sábado",
+        "7": "Domingo"
+      },
+      "save": "Guardar recordatorios",
+      "saved": "Recordatorios guardados",
+      "noDays": "Elige al menos un día.",
+      "noDevices": "Para recibirlos, activa las notificaciones en este dispositivo.",
+      "loadError": "No pudimos cargar tus recordatorios."
+    },
+    "notifications": {
+      "title": "Notificaciones",
+      "off": "Las notificaciones están desactivadas en este dispositivo.",
+      "on": "Este dispositivo recibe tus recordatorios.",
+      "activate": "Activar notificaciones",
+      "deactivate": "Desactivar en este dispositivo",
+      "test": "Enviar aviso de prueba",
+      "activated": "Notificaciones activadas",
+      "deactivated": "Notificaciones desactivadas en este dispositivo",
+      "testSent": "Aviso de prueba enviado",
+      "testFailed": "El aviso no llegó a este dispositivo. Desactiva y vuelve a activar las notificaciones.",
+      "needs_install": "En iPhone y iPad, primero añade CompaBook a la pantalla de inicio (Compartir → Añadir a pantalla de inicio) y ábrela desde ahí. Requiere iOS 16.4 o posterior.",
+      "unsupported": "Este navegador no admite notificaciones.",
+      "denied": "Bloqueaste las notificaciones para CompaBook. Para activarlas, permítelas en los ajustes del navegador o del teléfono.",
+      "devices_one": "{{count}} dispositivo recibe tus recordatorios.",
+      "devices_other": "{{count}} dispositivos reciben tus recordatorios."
     }
   },
   "languages": {
@@ -151,7 +198,9 @@
       "codeIncomplete": "Escribe los 6 dígitos del código.",
       "daily_limit_reached": "Llegaste al límite de conceptos de hoy. Mañana podrás añadir más.",
       "not_found": "No encontramos ese concepto.",
-      "not_retryable": "Este concepto no necesita reintentarse."
+      "not_retryable": "Este concepto no necesita reintentarse.",
+      "push_unavailable": "Las notificaciones no están disponibles ahora mismo.",
+      "no_devices": "Activa las notificaciones en este dispositivo primero."
     }
   },
   "common": {

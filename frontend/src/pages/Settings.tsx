@@ -5,6 +5,7 @@ import { api } from '../api'
 import { useAuth, type User } from '../auth/context'
 import ChangePasswordForm from '../components/ChangePasswordForm'
 import DeleteAccount from '../components/DeleteAccount'
+import Reminders from '../components/Reminders'
 import { type Language, setLanguage } from '../i18n'
 import { getThemePreference, setThemePreference, type ThemePreference } from '../theme'
 
@@ -70,6 +71,8 @@ export default function Settings() {
           ))}
         </select>
       </div>
+
+      <Reminders />
 
       <div className="card">
         <h2>{t('settings.session')}</h2>
