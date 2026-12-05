@@ -410,6 +410,19 @@ h2 {
   margin: 0;
 }
 
+.guide-manual > summary {
+  min-height: var(--touch-min);
+  display: flex;
+  align-items: center;
+  color: var(--text-strong);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.guide-manual[open] > summary {
+  margin-bottom: var(--space-3);
+}
+
 .select-small {
   min-height: var(--touch-min);
 }

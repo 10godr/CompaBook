@@ -6,7 +6,8 @@ Cerrada el 2026-12-05. Entregada en los PR #43 (backend), #44 (Ajustes y guía) 
 
 - **Tokens personales** (`api_tokens`, migración 0006, RLS sin políticas): solo se guarda el hash. Se crean, listan y revocan en **Ajustes → Atajo de Siri**. El valor se muestra una vez, ya como `Bearer cb_…`, que es lo que se pega en la cabecera del atajo.
 - **`POST /api/v1/siri/concepts`** con `Authorization: Bearer`: guarda el concepto (`source = siri`) en cola y responde siempre `{ message }` para que Siri lo lea, también en los errores.
-- **Guía** en `/ajustes/siri` (es/en): 8 pasos, cada valor con su botón Copiar (URL, `Authorization`, `text`, `message` y el nombre del atajo), cómo usarlo y qué hacer si falla.
+- **Atajo ya hecho** (PR #46): enlace de iCloud con pregunta de importación; al instalarlo, iOS pide el token. La guía empieza por «Instalarlo en 3 pasos» con el botón «Añadir atajo». La pregunta se borraba sola al crearla; se arregló reiniciando el iPhone.
+- **Guía** en `/ajustes/siri` (es/en), plegada como «Crearlo a mano»: 8 pasos, cada valor con su botón Copiar (URL, `Authorization`, `text`, `message` y el nombre del atajo), cómo usarlo y qué hacer si falla.
 
 ### Decisiones
 
@@ -40,7 +41,5 @@ Cerrada el 2026-12-05. Entregada en los PR #43 (backend), #44 (Ajustes y guía) 
 
 ## Pendientes
 
-- **Atajo ya hecho** (enlace de iCloud con pregunta de importación para el token), para que instalarlo sea tocar un botón y pegar el token. Necesita que Seven lo comparta desde su iPhone.
-- Capturas de cada paso en la guía (con el token tapado).
 - Probar el mismo endpoint desde una app de atajos de Android (`diseno-tecnico.md` §11).
 - **Siguiente:** Fase 9 (textos legales es/en y publicación). Después, el MCP de CompaBook reutilizando los tokens.
