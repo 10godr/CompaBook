@@ -13,7 +13,7 @@ Cerrada el 2026-12-05. Las pruebas de concepto se hicieron entre el 2026-10-22 y
 
 ## Qué se retiró
 
-- **Backend:** `app/poc.py` (`/poc/cookie`), `app/poc_push.py` (`/poc/push/*`), `app/poc_cron.py` (`/internal/ping`), su registro en `app/main.py` y sus pruebas (`test_poc_cookie.py`, `test_poc_push.py`).
+- **Backend:** `app/poc.py` (`/poc/cookie`), `app/poc_push.py` (`/poc/push/*`), `app/poc_cron.py` (`/internal/ping`), su registro en `app/main.py` y sus pruebas (`test_poc_cookie.py`, `test_poc_push.py`, `test_poc_cron.py`).
 - **Frontend:** `PruebaCookie.tsx`, `PruebaPush.tsx`, las rutas `/prueba-cookie` y `/prueba-push`, los enlaces de Inicio y Bienvenida (y sus pruebas) y los estilos `.poc` y `.poc-link`.
 - **Supabase:** la tarea `compabook-ping` (`select cron.unschedule('compabook-ping');`). Quedan `compabook-cleanup`, `compabook-jobs` y `compabook-reminders`.
 
