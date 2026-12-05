@@ -1,6 +1,8 @@
 # Pruebas de riesgo — Fase 4
 
 > Pruebas de concepto de lo que puede tumbar la arquitectura ([`contexto.md`](contexto.md) §11). Cada prueba usa código temporal que se elimina al cerrar la fase.
+>
+> **Fase cerrada el 2026-12-05:** el código temporal se retiró y la tarea `compabook-ping` se paró. Ver [`cierre-fase-4.md`](cierre-fase-4.md).
 
 ---
 
@@ -38,8 +40,8 @@ Usar siempre `https://compabook.vercel.app/prueba-cookie` (la preview de Vercel 
 | E | ✅ `present: true` tras cerrar y abrir la app | 2026-10-22 | |
 | F | ✅ La marca de `localStorage` sigue tras cerrar y abrir | 2026-10-22 | |
 | G | ✅ | 2026-10-23 | Reportado por Emile («lo pendiente de la Fase 4 está listo»), sin el valor de `age_seconds`. La cookie se creó el 2026-10-22 por la noche |
-| H | Pendiente | | Hacerlo a partir del **2026-10-30** (8 días después de crear la cookie), sin abrir **Crear** ni **Borrar** antes |
-| I | Pendiente | | Después de H |
+| H | Sustituida | 2026-12-05 | No se hizo a tiempo y la cookie de prueba ya habría caducado (30 días desde G). Se sustituye por la sesión real, que usa la misma cookie: abrir la app instalada tras 8 días o más sin usarla debe seguir con la sesión abierta (pendiente en `contexto.md` §12) |
+| I | No aplica | 2026-12-05 | Lo cubre **Cerrar sesión** en Ajustes, con pruebas automáticas |
 
 **Conclusión provisional (2026-10-23):** la cookie de sesión con las opciones del diseño funciona en la PWA instalada y sobrevive a cerrar y abrir la app, con frontend y API en el mismo dominio. Safari y la app instalada **no comparten cookies** (C2), así que la guía de instalación (Fase 9) debe avisar de que hay que iniciar sesión dentro de la app. La renovación a las 24 h (G) se dio por buena el 2026-10-23. Sigue pendiente la persistencia tras 8 días (H), que no puede hacerse antes del **2026-10-30**; hasta entonces no se debe crear ni borrar la cookie. Mientras no se complete H, la decisión de sesiones en base de datos con cookie sigue en pie pero no está cerrada.
 
@@ -153,7 +155,7 @@ select cron.unschedule('compabook-ping');
 | C3 | ✅ `schedule = 1` | 2026-10-23 | Tras activar `pg_cron` y `pg_net` |
 | C4 | ✅ `status_code = 200` | 2026-10-23 | Reportado por Emile. Las filas 11 y 12 quedaron con 401: son de antes de corregir el secreto y `net._http_response` no se reescribe |
 | C5 | ✅ | 2026-10-23 | Reportado por Emile como «todo bien»; sin detalle de las líneas |
-| C6 | Se deja corriendo | 2026-10-23 | La tarea `compabook-ping` sigue activa a propósito. **Revisar el 2026-10-30**: si Supabase pausó el proyecto, el uso en *Usage* de Vercel y Supabase, y después pararla con `cron.unschedule` |
+| C6 | ✅ Sin pausas | 2026-12-05 | `cron.job_run_details`: `compabook-jobs` corrió 60 029 veces desde el 2026-10-25 y `compabook-cleanup` 43 desde el 2026-10-24, todas `succeeded`: con `pg_cron` activo, el plan gratuito no pausó el proyecto. Uso en Supabase: 0,08 de 5 GB de salida y 93 de 500 MB de base. `compabook-ping` se paró con `cron.unschedule` |
 
 ### Hallazgos
 

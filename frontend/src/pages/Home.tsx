@@ -47,15 +47,6 @@ export default function Home() {
           <p className="muted">{t('home.emptyRecent')}</p>
         ) : null}
       </section>
-
-      {/* Temporal (Fase 4): la app instalada no tiene barra de direcciones. Se quitan al cerrar
-          la fase, junto con los de la bienvenida. */}
-      <Link to="/prueba-cookie" className="poc-link">
-        Prueba de cookie
-      </Link>
-      <Link to="/prueba-push" className="poc-link">
-        Prueba de push
-      </Link>
     </>
   )
 }

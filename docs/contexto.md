@@ -316,11 +316,11 @@ Diseño visual: [`design.md`](design.md). Base oscura inspirada en Morphic, adap
 | 1. Análisis | Revisión de contexto, diseño y entorno | ✅ |
 | 2. Diseño técnico | Datos, API, flujos, criterios | ✅ (revisado) |
 | 3. Aprobación | Revisión del equipo | ✅ (PR #1, 2026-10-22) |
-| 4. Fundamentos y prueba de riesgos | Estructura, CI, Docker local, FastAPI, SQLAlchemy + Alembic, frontend base con i18n y tema, despliegue en Vercel. **Prueba de concepto** de lo que puede tumbar la arquitectura: FastAPI bajo `/api` en Vercel, cookie en Safari con la PWA instalada, push al iPhone y `pg_cron` → `pg_net` → Vercel | 🟡 Hecha; falta el cierre a partir del 2026-10-30 (prueba H de la cookie, parar `pg_cron` de prueba, retirar el código temporal) |
+| 4. Fundamentos y prueba de riesgos | Estructura, CI, Docker local, FastAPI, SQLAlchemy + Alembic, frontend base con i18n y tema, despliegue en Vercel. **Prueba de concepto** de lo que puede tumbar la arquitectura: FastAPI bajo `/api` en Vercel, cookie en Safari con la PWA instalada, push al iPhone y `pg_cron` → `pg_net` → Vercel | ✅ (cerrada el 2026-12-05). Ver `docs/cierre-fase-4.md` |
 | 5. Cuentas | Registro solo por correos permitidos, verificación por código, login, recuperación, idioma, eliminar cuenta, suspensión de cuentas, límites de intentos | ✅ (PR #18 a #23, 2026-10-23). Ver `docs/cierre-fase-5.md` |
 | 6a. Cuaderno + ficha | Crear concepto, ficha con Gemini al momento (sin videos), tablas `concepts`, `concept_cards` y `processing_jobs`, panel de carga por etapas, **Reintentar** manual, búsqueda y eliminación, límite diario ✅ (PR #25 a #29, 2026-10-24). Probada en producción. Ver `docs/cierre-fase-6a.md` |
 | 6b. Cola, videos y fichas compartidas | Reloj de respaldo (`/internal/jobs`) con reintentos automáticos, videos con caché, alias y reutilización de fichas ✅ (PR #30 a #35, 2026-10-25). Probada en producción; falta ver un trabajo largo con el reloj. Ver `docs/cierre-fase-6b.md` | |
-| 7. Recordatorios | Ajustes de hora y días, push, envío desde el reloj. Pruebas en iPhone y en Android | |
+| 7. Recordatorios | Ajustes de hora y días, push, envío desde el reloj. Pruebas en iPhone y en Android | ✅ (PR #37 a #40, 2026-12-05). Probada en producción. Ver `docs/cierre-fase-7.md` |
 | 8. Siri | Tokens personales, endpoint y guía del atajo | |
 | 9. Legal y publicación | Textos legales es/en, pruebas en Windows e iPhone, despliegue | |
 
@@ -332,6 +332,7 @@ Diseño visual: [`design.md`](design.md). Base oscura inspirada en Morphic, adap
 - [x] Crear el Gmail del proyecto (envíos y contacto legal) y su contraseña de aplicación. Verificado en producción el 2026-10-23.
 - [ ] Crear los proyectos Supabase `compabook-dev` y `compabook-prod`.
 - [ ] Anotar los límites reales de Gemini al crear la clave en AI Studio y ajustar el límite diario por usuario.
-- [ ] Verificar si Supabase gratis **pausa** el proyecto por inactividad aunque `pg_cron` esté activo.
+- [x] Verificar si Supabase gratis **pausa** el proyecto por inactividad aunque `pg_cron` esté activo: **no** lo pausó en 41 días con las tareas corriendo cada minuto (2026-12-05, `pruebas-riesgo.md` C6).
+- [ ] Comprobar con la sesión real que la app instalada en iPhone sigue con la sesión abierta tras 8 días o más sin abrirla (sustituye a la prueba H de `pruebas-riesgo.md`).
 - [ ] Verificar qué **copias de seguridad** incluye Supabase gratis; si no hay, programar un `pg_dump` periódico.
 - [ ] Revisión de los textos legales por alguien con conocimiento jurídico antes de abrir al público.

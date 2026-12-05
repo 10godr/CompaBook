@@ -3,7 +3,6 @@ import logging
 from fastapi import APIRouter, FastAPI, HTTPException
 from sqlalchemy import text
 
-from app import poc, poc_cron, poc_push
 from app.api import auth, concepts, internal, me, push, reminders
 from app.config import get_settings
 from app.db import get_engine
@@ -22,9 +21,6 @@ router.include_router(concepts.router)
 router.include_router(reminders.router)
 router.include_router(push.router)
 router.include_router(internal.router)
-router.include_router(poc.router)
-router.include_router(poc_push.router)
-router.include_router(poc_cron.router)
 
 
 @router.get("/health")
