@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Link, useNavigate } from 'react-router-dom'
 
 import { api } from '../api'
+import Segmented from '../components/Segmented'
 import { PasswordField, TextField } from '../components/TextField'
 import { errorMessage, isEmail } from '../errors'
 import { type Language, setLanguage } from '../i18n'
@@ -79,21 +80,16 @@ export default function Register() {
         onChange={(event) => setPassword(event.target.value)}
       />
       <div className="field">
-        <label className="field-label" htmlFor="register-language">
+        <span className="field-label" id="register-language">
           {t('auth.language')}
-        </label>
-        <select
-          id="register-language"
-          className="select"
+        </span>
+        <Segmented
+          label={t('auth.language')}
+          labelledBy="register-language"
           value={language}
-          onChange={(event) => setLanguage(event.target.value as Language)}
-        >
-          {LANGUAGES.map((option) => (
-            <option key={option} value={option}>
-              {t(`languages.${option}`)}
-            </option>
-          ))}
-        </select>
+          options={LANGUAGES.map((option) => ({ value: option, label: t(`languages.${option}`) }))}
+          onChange={setLanguage}
+        />
         <p className="hint">{t('auth.languageNote')}</p>
       </div>
       <div className="field">

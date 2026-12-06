@@ -1,3 +1,4 @@
+import { ArrowRightIcon } from '@phosphor-icons/react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 
@@ -42,8 +43,9 @@ export default function Home() {
                 <ConceptRow key={concept.id} concept={concept} />
               ))}
             </ul>
-            <Link to="/cuaderno" className="link">
+            <Link to="/cuaderno" className="btn btn-glass btn-chip">
               {t('home.seeAll')}
+              <ArrowRightIcon aria-hidden="true" />
             </Link>
           </>
         ) : recent.status === 'ready' ? (

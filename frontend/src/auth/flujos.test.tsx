@@ -1,4 +1,4 @@
-import { screen, waitFor } from '@testing-library/react'
+import { screen, waitFor, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 
 import { ANA, anonymous, apiError, mockApi } from '../test/mockApi'
@@ -50,7 +50,7 @@ describe('bienvenida', () => {
   it('el selector de idioma cambia los textos y el atributo lang', async () => {
     mockApi(anonymous)
     const { user } = renderApp('/bienvenida')
-    await user.selectOptions(await screen.findByLabelText('Idioma de la web'), 'English')
+    await user.click(within(await screen.findByRole('radiogroup', { name: 'Idioma de la web' })).getByRole('radio', { name: 'EN' }))
     expect(await screen.findByRole('link', { name: 'Create account' })).toBeInTheDocument()
     expect(document.documentElement.lang).toBe('en')
   })
@@ -203,7 +203,7 @@ describe('registro y verificación', () => {
   it('cambiar el idioma en el registro cambia la web y el idioma de la cuenta', async () => {
     const calls = mockApi({ ...anonymous, 'POST /auth/register': { status: 202, body: {} } })
     const { user } = renderApp('/registro')
-    await user.selectOptions(await screen.findByLabelText('Idioma'), 'English')
+    await user.click(within(await screen.findByRole('radiogroup', { name: 'Idioma' })).getByRole('radio', { name: 'English' }))
     expect(await screen.findByRole('heading', { name: 'Create account' })).toBeInTheDocument()
     await user.type(screen.getByLabelText('Email'), 'ana@example.com')
     await user.type(screen.getByLabelText('Password'), 'caballo-grapa-azul')

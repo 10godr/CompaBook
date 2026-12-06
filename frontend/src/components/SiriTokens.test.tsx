@@ -50,7 +50,7 @@ describe('Atajo de Siri en Ajustes', () => {
     const calls = mockApi({ ...base, 'GET /tokens': { body: { items: [] } } })
     const { user } = renderApp('/ajustes')
     const box = await card()
-    await user.clear(within(box).getByLabelText('¿En qué dispositivo lo usarás?'))
+    await user.clear(within(box).getByLabelText('Nombre del token'))
     await user.click(within(box).getByRole('button', { name: 'Crear token' }))
     expect(await within(box).findByRole('alert')).toHaveTextContent('Escribe un nombre para reconocerlo.')
     expect(calls.some((call) => call.method === 'POST')).toBe(false)

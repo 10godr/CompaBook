@@ -21,7 +21,7 @@ describe('idioma de la cuenta', () => {
       'PATCH /me': { body: { user: { ...ANA, language: 'en' } } },
     })
     const { user } = renderApp('/ajustes')
-    await user.selectOptions(await screen.findByLabelText('Idioma'), 'English')
+    await user.click(within(await screen.findByRole('radiogroup', { name: 'Idioma' })).getByRole('radio', { name: 'English' }))
     expect(await screen.findByRole('heading', { name: 'Settings' })).toBeInTheDocument()
     const patch = calls.find((call) => call.method === 'PATCH')
     expect(patch?.path).toBe('/me')
@@ -31,7 +31,7 @@ describe('idioma de la cuenta', () => {
   it('si la API falla, el idioma cambia igualmente en el dispositivo', async () => {
     mockApi(session) // el PATCH no está simulado: falla como una red caída
     const { user } = renderApp('/ajustes')
-    await user.selectOptions(await screen.findByLabelText('Idioma'), 'English')
+    await user.click(within(await screen.findByRole('radiogroup', { name: 'Idioma' })).getByRole('radio', { name: 'English' }))
     expect(await screen.findByRole('heading', { name: 'Settings' })).toBeInTheDocument()
   })
 })

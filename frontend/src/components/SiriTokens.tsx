@@ -1,3 +1,4 @@
+import { ArrowRightIcon } from '@phosphor-icons/react'
 import { useCallback, useEffect, useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
@@ -97,8 +98,9 @@ export default function SiriTokens() {
     <div className="card">
       <h2>{t('settings.siri.title')}</h2>
       <p className="muted">{t('settings.siri.description')}</p>
-      <Link to="/ajustes/siri" className="link">
+      <Link to="/ajustes/siri" className="btn btn-glass btn-chip">
         {t('settings.siri.guideLink')}
+        <ArrowRightIcon aria-hidden="true" />
       </Link>
 
       {created ? (
