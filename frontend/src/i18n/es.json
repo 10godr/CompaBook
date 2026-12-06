@@ -6,8 +6,6 @@
     "label": "Navegación principal"
   },
   "home": {
-    "titleLine1": "Entiende cualquier concepto",
-    "titleLine2": "en un par de minutos.",
     "add": {
       "label": "¿Qué concepto quieres entender?",
       "placeholder": "Por ejemplo: CI/CD",
@@ -17,7 +15,13 @@
     },
     "recent": "Últimos conceptos",
     "seeAll": "Ver todo el Cuaderno",
-    "emptyRecent": "Todavía no has añadido ninguno."
+    "emptyRecent": "Todavía no has añadido ninguno.",
+    "hello": {
+      "before": "¿Qué quieres ",
+      "mark": "entender",
+      "after": " hoy?"
+    },
+    "subtitle": "Escribe un concepto y te lo explico en tu idioma, con un ejemplo y dos videos."
   },
   "notebook": {
     "title": "Cuaderno",
@@ -288,5 +292,20 @@
       "add": "Desde el iPhone, toca «Añadir atajo». Se abre la app Atajos: pulsa «Añadir atajo» abajo.",
       "paste": "Cuando te pida el token, pega lo que copiaste (empieza por Bearer cb_) y listo."
     }
+  },
+  "side": {
+    "today": "Hoy",
+    "week": "Esta semana",
+    "new": "Nuevo concepto",
+    "search": "Buscar en el Cuaderno",
+    "concepts": "Tus conceptos",
+    "collapse": "Plegar la barra lateral",
+    "expand": "Desplegar la barra lateral",
+    "open": "Abrir el Cuaderno",
+    "toLight": "Tema claro",
+    "toDark": "Tema oscuro",
+    "empty": "Aún no tienes conceptos.",
+    "loadError": "No pudimos cargar tus conceptos.",
+    "retry": "Volver a cargar tus conceptos"
   }
 }

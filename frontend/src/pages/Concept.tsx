@@ -1,4 +1,4 @@
-import { AlertCircle, ArrowLeft } from 'lucide-react'
+import { WarningCircleIcon as AlertCircle, ArrowLeftIcon as ArrowLeft } from '@phosphor-icons/react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useParams } from 'react-router-dom'

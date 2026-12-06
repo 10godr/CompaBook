@@ -6,8 +6,6 @@
     "label": "Main navigation"
   },
   "home": {
-    "titleLine1": "Understand any concept",
-    "titleLine2": "in a couple of minutes.",
     "add": {
       "label": "What concept do you want to understand?",
       "placeholder": "For example: CI/CD",
@@ -17,7 +15,13 @@
     },
     "recent": "Recent concepts",
     "seeAll": "See the whole Notebook",
-    "emptyRecent": "You haven't added any yet."
+    "emptyRecent": "You haven't added any yet.",
+    "hello": {
+      "before": "What do you want to ",
+      "mark": "understand",
+      "after": " today?"
+    },
+    "subtitle": "Type a concept and I'll explain it in your language, with an example and two videos."
   },
   "notebook": {
     "title": "Notebook",
@@ -288,5 +292,20 @@
       "add": "On your iPhone, tap “Add shortcut”. The Shortcuts app opens: tap “Add Shortcut” at the bottom.",
       "paste": "When it asks for the token, paste what you copied (it starts with Bearer cb_) and you’re done."
     }
+  },
+  "side": {
+    "today": "Today",
+    "week": "This week",
+    "new": "New concept",
+    "search": "Search your Notebook",
+    "concepts": "Your concepts",
+    "collapse": "Collapse sidebar",
+    "expand": "Expand sidebar",
+    "open": "Open your Notebook",
+    "toLight": "Light theme",
+    "toDark": "Dark theme",
+    "empty": "You don't have any concepts yet.",
+    "loadError": "We couldn't load your concepts.",
+    "retry": "Reload your concepts"
   }
 }

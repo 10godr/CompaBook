@@ -9,17 +9,17 @@ const pathname = () => window.location.pathname
 const nobody = page([])
 
 describe('Inicio: añadir un concepto', () => {
-  it('muestra el campo, el uso del día y los últimos conceptos', async () => {
+  it('muestra el campo y los últimos conceptos, sin enseñar el límite', async () => {
     mockApi({
       'GET /me': me(3, 30),
       'GET /concepts?limit=5': page([summary({ id: 'a', title: 'Docker' }), summary({ id: 'b', title: 'Redis' })]),
     })
     renderApp('/')
     expect(await screen.findByLabelText('¿Qué concepto quieres entender?')).toBeInTheDocument()
-    expect(await screen.findByText('3 de 30 conceptos hoy')).toBeInTheDocument()
     const links = await screen.findAllByRole('link', { name: /Docker|Redis/ })
     expect(links.map((link) => link.getAttribute('href'))).toEqual(['/cuaderno/a', '/cuaderno/b'])
     expect(screen.getByRole('link', { name: 'Ver todo el Cuaderno' })).toHaveAttribute('href', '/cuaderno')
+    expect(screen.queryByText(/conceptos hoy/)).not.toBeInTheDocument()
   })
 
   it('añade el concepto y abre su ficha, que pone en marcha la generación', async () => {

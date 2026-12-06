@@ -1,30 +1,75 @@
-import { BookOpen, Home, Settings } from 'lucide-react'
+import { PlusIcon } from '@phosphor-icons/react'
+import { useEffect, useState, type MouseEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import { NavLink, Outlet } from 'react-router-dom'
+import { Link, Outlet } from 'react-router-dom'
 
+import Logo from './Logo'
+import Sidebar from './Sidebar'
+
+const COLLAPSED_KEY = 'cb_side_collapsed'
+
+// Estructura con sesión (design.md §7): barra lateral fija en escritorio; en tablet y celular,
+// barra superior de vidrio y la lateral como hoja deslizante.
 export default function Layout() {
   const { t } = useTranslation()
+  const [open, setOpen] = useState(false)
+  const [collapsed, setCollapsed] = useState(() => localStorage.getItem(COLLAPSED_KEY) === '1')
+
+  useEffect(() => {
+    if (!open) return
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpen(false)
+    }
+    document.addEventListener('keydown', onKeyDown)
+    return () => document.removeEventListener('keydown', onKeyDown)
+  }, [open])
+
+  function toggleCollapsed() {
+    setCollapsed((value) => {
+      localStorage.setItem(COLLAPSED_KEY, value ? '0' : '1')
+      return !value
+    })
+  }
+
+  // Al elegir un enlace de la hoja, se cierra.
+  function closeOnLink(event: MouseEvent) {
+    if ((event.target as HTMLElement).closest('a')) setOpen(false)
+  }
 
   return (
-    <div className="app">
-      <nav className="nav" aria-label={t('nav.label')}>
-        <span className="nav-brand">CompaBook</span>
-        <NavLink to="/" end className="nav-link">
-          <Home aria-hidden="true" />
-          {t('nav.home')}
-        </NavLink>
-        <NavLink to="/cuaderno" className="nav-link">
-          <BookOpen aria-hidden="true" />
-          {t('nav.notebook')}
-        </NavLink>
-        <NavLink to="/ajustes" className="nav-link">
-          <Settings aria-hidden="true" />
-          {t('nav.settings')}
-        </NavLink>
-      </nav>
-      <main className="content">
-        <Outlet />
-      </main>
+    <div className={`shell${collapsed ? ' is-collapsed' : ''}${open ? ' is-open' : ''}`}>
+      <aside id="sidebar" className="side" aria-label={t('nav.label')} onClick={closeOnLink}>
+        <Sidebar collapsed={collapsed} onToggleCollapsed={toggleCollapsed} />
+      </aside>
+      <div className="scrim" aria-hidden="true" onClick={() => setOpen(false)} />
+
+      <div className="main-col">
+        <header className="topbar">
+          <button
+            type="button"
+            className="icon-button"
+            aria-label={t('side.open')}
+            aria-controls="sidebar"
+            aria-expanded={open}
+            onClick={() => setOpen(true)}
+          >
+            {/* Menú propio: dos rayas, la de abajo más corta. */}
+            <svg className="menu-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 9h16M4 15h10" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+            </svg>
+          </button>
+          <Link to="/" className="side-logo">
+            <Logo size={28} className="logo" />
+            <span className="wordmark">CompaBook</span>
+          </Link>
+          <Link to="/" className="icon-button" aria-label={t('side.new')}>
+            <PlusIcon aria-hidden="true" />
+          </Link>
+        </header>
+        <main className="content">
+          <Outlet />
+        </main>
+      </div>
     </div>
   )
 }
