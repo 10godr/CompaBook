@@ -1,14 +1,16 @@
-import { useTranslation } from 'react-i18next'
-import { Link, Outlet } from 'react-router-dom'
+import { useTranslation } from "react-i18next";
+import { Link, Outlet } from "react-router-dom";
 
-import { type Language, setLanguage } from '../i18n'
-import Logo from './Logo'
+import { LEGAL_KEYS } from "../legal/content";
 
-const LANGUAGES: Language[] = ['es', 'en']
+import { type Language, setLanguage } from "../i18n";
+import Logo from "./Logo";
+
+const LANGUAGES: Language[] = ["es", "en"];
 
 // Marco de las pantallas sin sesión: marca, selector de idioma visible y contenido centrado.
-export default function AuthLayout() {
-  const { t, i18n } = useTranslation()
+export default function AuthLayout({ wide = false }: { wide?: boolean }) {
+  const { t, i18n } = useTranslation();
 
   return (
     <div className="auth-page">
@@ -19,7 +21,7 @@ export default function AuthLayout() {
         </Link>
         <div>
           <label className="visually-hidden" htmlFor="interface-language">
-            {t('auth.interfaceLanguage')}
+            {t("auth.interfaceLanguage")}
           </label>
           <select
             id="interface-language"
@@ -35,9 +37,21 @@ export default function AuthLayout() {
           </select>
         </div>
       </header>
-      <main className="auth-main">
+      <main className={wide ? "auth-main auth-main-wide" : "auth-main"}>
         <Outlet />
       </main>
+      {/* En las páginas legales ya están sus pestañas: el pie sobra. */}
+      {wide ? null : (
+        <footer className="legal-footer">
+          <nav aria-label={t("legal.label")}>
+            {LEGAL_KEYS.map((key) => (
+              <Link key={key} to={`/legal/${key}`}>
+                {t(`legal.${key}`)}
+              </Link>
+            ))}
+          </nav>
+        </footer>
+      )}
     </div>
-  )
+  );
 }

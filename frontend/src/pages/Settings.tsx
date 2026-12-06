@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router-dom'
 
 import { api } from '../api'
 import { useAuth, type User } from '../auth/context'
@@ -8,6 +9,7 @@ import DeleteAccount from '../components/DeleteAccount'
 import Reminders from '../components/Reminders'
 import SiriTokens from '../components/SiriTokens'
 import { type Language, setLanguage } from '../i18n'
+import { LEGAL_KEYS } from '../legal/content'
 import { getThemePreference, setThemePreference, type ThemePreference } from '../theme'
 
 const LANGUAGES: Language[] = ['es', 'en']
@@ -87,6 +89,17 @@ export default function Settings() {
 
       <ChangePasswordForm />
       <DeleteAccount />
+
+      <div className="card">
+        <h2>{t('legal.title')}</h2>
+        <nav className="settings-links" aria-label={t('legal.label')}>
+          {LEGAL_KEYS.map((key) => (
+            <Link key={key} to={`/legal/${key}`} className="link">
+              {t(`legal.${key}`)}
+            </Link>
+          ))}
+        </nav>
+      </div>
     </>
   )
 }

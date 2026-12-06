@@ -3,6 +3,7 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import AuthProvider from './auth/AuthProvider'
 import { PublicOnly, RequireAuth } from './auth/guards'
 import AuthLayout from './components/AuthLayout'
+import Legal from './pages/Legal'
 import Layout from './components/Layout'
 import Concept from './pages/Concept'
 import ForgotPassword from './pages/ForgotPassword'
@@ -42,6 +43,11 @@ function App() {
               <Route path="ajustes" element={<Settings />} />
               <Route path="ajustes/siri" element={<SiriGuide />} />
             </Route>
+          </Route>
+
+          {/* Los textos legales se leen con y sin sesión. */}
+          <Route element={<AuthLayout wide />}>
+            <Route path="legal/:doc" element={<Legal />} />
           </Route>
 
           <Route path="*" element={<Navigate to="/" replace />} />

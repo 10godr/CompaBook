@@ -700,10 +700,13 @@ Se ejecuta en cada PR y en cada push a `main`:
 
 ## 10. Textos legales
 
-Borradores en es/en, publicados en `/legal/privacy`, `/legal/cookies` y `/legal/terms`, con enlace en el registro y en el pie de página.
+Textos en es/en (`frontend/src/legal/content.ts`), publicados en `/legal/privacidad`, `/legal/cookies` y `/legal/terminos`, visibles con y sin sesión. Enlazados en el registro, en el pie de las pantallas de acceso y en Ajustes.
+
+- **Uso:** privado, para un grupo pequeño de personas invitadas, sin fines comerciales ni publicidad. Edad mínima: 18 años.
+- **Atajo de Siri:** sección propia en privacidad y términos (qué envía el atajo, qué se guarda del token, límites y revocación).
 
 - **Marco:** República Dominicana, **Ley 172-13** de protección de datos personales.
-- **Responsable y contacto:** el Gmail del proyecto.
+- **Responsable y contacto:** CompaBook, compabook.app@gmail.com.
 - **Privacidad:** datos recogidos (email, idioma, zona horaria, conceptos, suscripciones push, IP para limitar intentos durante 2 días, lista de correos invitados, y los textos normalizados de los conceptos y las fichas generadas, que se comparten entre usuarios sin vincularse a la cuenta y no se borran con ella); finalidad; proveedores (Supabase, Vercel, Google Gemini, YouTube, Gmail); aviso de que el nivel gratuito de Gemini puede usar el contenido para mejorar productos de Google; derechos de acceso, rectificación y eliminación (eliminar cuenta en Ajustes o escribir al contacto).
 - **Cookies:** solo `cb_session` (estrictamente necesaria) y `localStorage` para el idioma y el tema antes de iniciar sesión. Sin analítica ni publicidad, así que no hace falta banner de consentimiento; basta un aviso informativo.
 - **Términos:** uso personal y no comercial, registro solo por invitación, límite diario de uso, el administrador puede suspender o cerrar cuentas, contenido generado por IA que puede contener errores y se comparte entre usuarios, servicio sin garantías durante las pruebas.
@@ -759,7 +762,7 @@ Borradores en es/en, publicados en `/legal/privacy`, `/legal/cookies` y `/legal/
 - [x] Un token revocado devuelve 401.
 
 **Legal**
-- [ ] Las tres páginas existen en es/en y están enlazadas en el registro y el pie de página.
+- [x] Las tres páginas existen en es/en y están enlazadas en el registro y el pie de página.
 
 ---
 

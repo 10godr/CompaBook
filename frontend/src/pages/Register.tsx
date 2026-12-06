@@ -101,6 +101,18 @@ export default function Register() {
           <input type="checkbox" checked={accepted} onChange={(event) => setAccepted(event.target.checked)} />
           <span>{t('auth.terms')}</span>
         </label>
+        <p className="hint terms-links">
+          {t('auth.readThem')}{' '}
+          <a href="/legal/terminos" target="_blank" rel="noopener">
+            {t('legal.terminos')}
+            <span className="visually-hidden"> {t('siriGuide.newTab')}</span>
+          </a>
+          {' · '}
+          <a href="/legal/privacidad" target="_blank" rel="noopener">
+            {t('legal.privacidad')}
+            <span className="visually-hidden"> {t('siriGuide.newTab')}</span>
+          </a>
+        </p>
         {errors.terms ? (
           <p className="field-error" role="alert">
             {errors.terms}
