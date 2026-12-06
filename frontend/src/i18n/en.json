@@ -315,5 +315,13 @@
     "terminos": "Terms",
     "updated": "Updated {{date}}",
     "index": "On this page"
+  },
+  "notFound": {
+    "titleBefore": "This page isn't in ",
+    "titleMark": "the notebook",
+    "titleAfter": ".",
+    "text": "The link may be mistyped, or the page may no longer exist.",
+    "home": "Back to home",
+    "welcome": "Go to CompaBook"
   }
 }
