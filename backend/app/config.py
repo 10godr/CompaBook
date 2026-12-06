@@ -32,7 +32,7 @@ class Settings(BaseSettings):
     smtp_app_password: str | None = None
     email_from_name: str = "CompaBook"
 
-    # Gemini (nivel gratuito). Los modelos están en diseno-tecnico.md §1.2; el de respaldo se usa
+    # Gemini (nivel gratuito). El de respaldo se usa
     # cuando el principal da 429, está caído o contesta algo inservible.
     gemini_api_key: str | None = None
     gemini_model: str = "gemini-3.5-flash"
@@ -40,7 +40,7 @@ class Settings(BaseSettings):
     # Espera máxima por llamada a Gemini; con el respaldo, el peor caso es el doble.
     ai_timeout_seconds: float = 25.0
 
-    # YouTube Data API v3: 10.000 unidades al día y cada búsqueda cuesta 100 (diseno-tecnico §1.3).
+    # YouTube Data API v3: 10.000 unidades al día y cada búsqueda cuesta 100.
     youtube_api_key: str | None = None
     youtube_timeout_seconds: float = 10.0
 
@@ -58,7 +58,7 @@ class Settings(BaseSettings):
     reminders_max_per_run: int = 30
     reminders_budget_seconds: float = 25.0
 
-    # Límites por usuario y día local (users.timezone); diseno-tecnico.md §2.5.
+    # Límites por usuario y día local (users.timezone).
     daily_concept_limit: int = 30
     daily_retry_limit: int = 10
     # Más de 200 no cabe: lo impide un check de la base de datos.

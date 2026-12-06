@@ -1,4 +1,4 @@
-"""Normalización de títulos para los alias (diseno-tecnico.md §5.5)."""
+"""Normalización de títulos para los alias."""
 
 import pytest
 

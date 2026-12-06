@@ -1,4 +1,4 @@
-"""Contraseñas muy comunes que se rechazan (diseno-tecnico.md §2.2).
+"""Contraseñas muy comunes que se rechazan.
 
 Lista corta pensada para un grupo cerrado; solo importan las de 8 caracteres o más,
 porque las demás ya se rechazan por longitud. Se compara sin distinguir mayúsculas.

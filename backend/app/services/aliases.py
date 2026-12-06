@@ -1,4 +1,4 @@
-"""Normalizar lo que escribe el usuario para buscarlo entre los alias (diseno-tecnico.md §5.5)."""
+"""Normalizar lo que escribe el usuario para buscarlo entre los alias."""
 
 import unicodedata
 

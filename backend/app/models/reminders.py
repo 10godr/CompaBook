@@ -1,4 +1,4 @@
-"""Recordatorios y dispositivos suscritos a notificaciones push (diseno-tecnico.md §3)."""
+"""Recordatorios y dispositivos suscritos a notificaciones push."""
 
 import uuid
 from datetime import date, datetime, time

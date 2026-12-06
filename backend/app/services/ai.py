@@ -1,7 +1,7 @@
 """La IA que escribe las fichas, detrás de una interfaz (AIProvider), y su validación.
 
 Se habla con Gemini por REST con httpx. Lo que devuelve el modelo es texto de un tercero: se
-valida con Pydantic antes de guardarlo y nunca se confía en él (diseno-tecnico.md §5).
+valida con Pydantic antes de guardarlo y nunca se confía en él.
 """
 
 import json

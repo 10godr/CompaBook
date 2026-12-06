@@ -9,7 +9,7 @@ import Sidebar from './Sidebar'
 
 const COLLAPSED_KEY = 'cb_side_collapsed'
 
-// Estructura con sesión (design.md §7): barra lateral fija en escritorio; en tablet y celular,
+// Estructura con sesión: barra lateral fija en escritorio; en tablet y celular,
 // barra superior de vidrio y la lateral como hoja deslizante.
 export default function Layout() {
   const { t } = useTranslation()

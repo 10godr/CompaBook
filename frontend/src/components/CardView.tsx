@@ -6,7 +6,7 @@ import CodeBlock from './CodeBlock'
 import VideoCards from './VideoCards'
 
 // La ficha terminada. Todo lo que escribió la IA se pinta como texto, nunca como HTML
-// (diseno-tecnico.md §5.3); los saltos de línea se respetan con CSS.
+//; los saltos de línea se respetan con CSS.
 export default function CardView({ concept }: { concept: ConceptDetail }) {
   const { t } = useTranslation()
   const card = concept.card

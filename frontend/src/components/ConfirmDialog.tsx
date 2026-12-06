@@ -7,7 +7,7 @@ interface Props {
   children: ReactNode
 }
 
-// Diálogo modal: hoja inferior en el móvil y ventana centrada en escritorio (design.md §7).
+// Diálogo modal: hoja inferior en el móvil y ventana centrada en escritorio.
 // Se cierra con Escape y devuelve el foco a lo que lo abrió.
 export default function ConfirmDialog({ title, onClose, children }: Props) {
   const titleId = useId()

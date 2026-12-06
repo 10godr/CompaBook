@@ -1,4 +1,4 @@
-// Brillo del vidrio líquido (design.md §8): el reflejo de los botones de vidrio sigue al puntero
+// Brillo del vidrio líquido: el reflejo de los botones de vidrio sigue al puntero
 // y, en el iPhone, aparece donde se toca. Un solo oyente para toda la app.
 const SELECTOR = '.btn-secondary, .btn-outline, .btn-glass'
 

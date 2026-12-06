@@ -12,7 +12,7 @@ from app.session_cookie import COOKIE_NAME, set_session_cookie
 
 
 def require_csrf_header(x_requested_with: str | None = Header(default=None)) -> None:
-    """Todo POST/PUT/PATCH/DELETE exige `X-Requested-With: compabook` (diseno-tecnico.md §2.4).
+    """Todo POST/PUT/PATCH/DELETE exige `X-Requested-With: compabook`.
 
     Un formulario de otro sitio no puede añadir esa cabecera.
     """

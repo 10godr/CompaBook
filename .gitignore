@@ -24,3 +24,7 @@ supabase/.temp/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Contexto local para Claude (vive fuera del repo, en ../contexto)
+CLAUDE.md
+docs/

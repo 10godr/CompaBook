@@ -27,7 +27,7 @@ const DAYS = [1, 2, 3, 4, 5, 6, 7]
 // Estado de las notificaciones en este dispositivo.
 type Device = 'checking' | 'on' | 'off' | PushBlock
 
-// Dos tarjetas de Ajustes (design.md §7): «Recordatorios» (hora y días, de la cuenta)
+// Dos tarjetas de Ajustes: «Recordatorios» (hora y días, de la cuenta)
 // y «Notificaciones» (este dispositivo: activar, probar, desactivar).
 export default function Reminders() {
   const { t } = useTranslation()

@@ -1,4 +1,4 @@
-"""Cuentas, sesiones, códigos por correo y límites de intentos (diseno-tecnico.md §3)."""
+"""Cuentas, sesiones, códigos por correo y límites de intentos."""
 
 import uuid
 from datetime import datetime

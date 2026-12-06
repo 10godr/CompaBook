@@ -1,4 +1,4 @@
-"""Conceptos: crear, estado, reintentar y los límites diarios (diseno-tecnico.md §4).
+"""Conceptos: crear, estado, reintentar y los límites diarios.
 
 Regla central: el concepto se guarda ANTES de llamar a la IA. Si Gemini falla, el usuario
 conserva lo que escribió y puede reintentar. Procesar un trabajo está en `services/jobs.py`.
@@ -44,7 +44,7 @@ def _not_found() -> ApiError:
 
 
 def _local_day_start(user: User, now: datetime) -> datetime:
-    """Medianoche local del usuario, en UTC: el «día» de los límites (contexto.md §5.5)."""
+    """Medianoche local del usuario, en UTC: el «día» de los límites."""
     try:
         zone = ZoneInfo(user.timezone)
     except (ZoneInfoNotFoundError, ValueError, OSError):

@@ -1,4 +1,4 @@
-"""Cuentas: registro, verificación, login, sesión y recuperación (diseno-tecnico.md §2)."""
+"""Cuentas: registro, verificación, login, sesión y recuperación."""
 
 import logging
 import math

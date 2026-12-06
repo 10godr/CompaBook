@@ -1,4 +1,4 @@
-"""Cookie de sesión `cb_session` (diseno-tecnico.md §2.1)."""
+"""Cookie de sesión `cb_session`."""
 
 from fastapi import Response
 

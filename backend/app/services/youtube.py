@@ -2,7 +2,7 @@
 
 Se habla con la YouTube Data API v3 por REST con httpx. Lo que devuelve YouTube es texto de un
 tercero: los títulos llegan escapados como HTML y cualquier campo puede venir raro, así que se
-limpia y se valida todo antes de guardarlo (diseno-tecnico.md §1.3 y §5.4).
+limpia y se valida todo antes de guardarlo.
 """
 
 import html

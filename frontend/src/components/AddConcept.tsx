@@ -17,7 +17,7 @@ interface Props {
   onLimitReached: () => void
 }
 
-// Caja para añadir un concepto (design.md §8): vidrio con el botón de enviar dentro. Al guardarlo se abre su ficha, que es la que
+// Caja para añadir un concepto: vidrio con el botón de enviar dentro. Al guardarlo se abre su ficha, que es la que
 // pone en marcha la generación y muestra el panel de carga.
 export default function AddConcept({ usage, onLimitReached }: Props) {
   const { t } = useTranslation()

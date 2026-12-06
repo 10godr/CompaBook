@@ -49,7 +49,7 @@ interface Props {
   onToggleCollapsed: () => void
 }
 
-// La barra lateral (design.md §8): el índice del cuaderno.
+// La barra lateral: el índice del cuaderno.
 export default function Sidebar({ collapsed, onToggleCollapsed }: Props) {
   const { t, i18n } = useTranslation()
   const { user } = useAuth()

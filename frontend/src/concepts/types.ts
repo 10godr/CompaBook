@@ -1,4 +1,4 @@
-// Formas de las respuestas de /concepts (diseno-tecnico.md §7).
+// Formas de las respuestas de /concepts.
 export type JobStatus = 'pending' | 'processing' | 'completed' | 'failed'
 export type JobStage = 'queued' | 'writing' | 'finding_videos' | 'done'
 

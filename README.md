@@ -1,37 +1,61 @@
 # CompaBook
 
-> **CompaBook**: tu compañero para entender conceptos rápido.
+> Tu compa para entender conceptos rápido.
 
-Una app web para entender conceptos rápido. Escribes (o le dictas a Siri) algo como «CI/CD», y una IA te explica en tu idioma qué es, para qué sirve y un ejemplo, con 2 videos de YouTube para profundizar. Todo queda guardado en tu Cuaderno, y puedes elegir a qué hora y qué días quieres que te recuerde repasarlo.
+Escribes (o le dictas a Siri) un concepto como «CI/CD» y una IA te explica en tu idioma qué es, para qué sirve y un ejemplo, con dos videos de YouTube para profundizar. Todo queda en tu Cuaderno, y puedes elegir a qué hora y qué días quieres que te recuerde repasarlo.
 
-Multiusuario, en español e inglés. Publicada en https://compabook.vercel.app (registro por invitación). Hechas las fases 1 a 8 (cuentas, Cuaderno con fichas y videos, recordatorios, atajo de Siri); faltan los textos legales y la publicación (9): ver [`docs/contexto.md`](docs/contexto.md) §11.
+App web instalable (PWA), en español e inglés. Publicada en https://compabook.vercel.app para un grupo pequeño de personas invitadas: uso privado, sin fines comerciales.
+
+## Qué hace
+
+- **Cuentas** propias: correo y contraseña, verificación por código, recuperación y eliminar cuenta. Registro solo por invitación.
+- **Cuaderno:** cada concepto genera una ficha (Gemini) y busca dos videos (YouTube). Las fichas se comparten entre usuarios para no repetir trabajo.
+- **Recordatorios** por notificación push (iPhone con la app instalada, Android y escritorio).
+- **Atajo de Siri:** añadir conceptos con la voz usando un token personal.
+- **Textos legales** en `/legal/privacidad`, `/legal/cookies` y `/legal/terminos`.
 
 ## Stack
 
-- **Frontend:** React + TypeScript + Vite (PWA), tema oscuro y claro
-- **Backend:** Python + FastAPI
-- **Base de datos:** PostgreSQL en Supabase (Docker en local), con SQLAlchemy y Alembic
-- **Login:** propio (email + contraseña, verificación por código)
-- **IA:** Gemini API
-- **Videos:** YouTube Data API
-- **Correos:** Gmail (SMTP)
-- **Hosting:** Vercel; tareas programadas con `pg_cron` de Supabase
-- **CI:** GitHub Actions (lint, tests y build en cada PR)
+| Parte | Tecnología |
+|---|---|
+| Frontend | React 19 + TypeScript + Vite (PWA), react-i18next, iconos Phosphor, Figtree |
+| Backend | Python + FastAPI, SQLAlchemy 2 + Alembic, psycopg 3 |
+| Base de datos | PostgreSQL (Docker en local, Supabase en producción); tareas con `pg_cron` |
+| IA y videos | Gemini API y YouTube Data API |
+| Correo | Gmail por SMTP |
+| Hosting | Vercel: frontend y backend en el mismo dominio (`/api`) |
+| CI | GitHub Actions: lint, tests y build en cada PR |
 
-## Cómo trabajamos
+## Estructura
 
-- No se escribe código sin un plan aprobado.
-- Una rama por tarea (`docs/...`, `feat/...`, `fix/...`).
-- Se integra a `main` con Pull Request revisado por el otro y con el CI en verde.
-- Commits pequeños y en español.
-- Nunca se desarrolla contra la base de datos de producción.
+```
+frontend/   la PWA (src/pages, src/components, src/concepts, src/legal, src/i18n)
+backend/    API FastAPI (app/api, models, repositories, services), migraciones y tests
+api/        entrada de Vercel para el backend
+```
 
-## Documentación
+## Desarrollo local
 
-Si dos documentos se contradicen, manda el primero de esta lista:
+Requisitos: Docker, Python 3.13 y Node.
 
-1. [`docs/contexto.md`](docs/contexto.md): qué es el proyecto, decisiones, alcance y plan por fases
-2. [`docs/diseno-tecnico.md`](docs/diseno-tecnico.md): base de datos, login, API, procesamiento, entornos, calidad, textos legales y criterios de aceptación
-3. [`docs/design.md`](docs/design.md): diseño visual (colores, tipografía, componentes)
+```bash
+docker compose up -d                       # PostgreSQL local
+cd backend && cp .env.example .env         # rellena las variables
+alembic upgrade head
+uvicorn app.main:app --reload              # API en :8000
 
-[`CLAUDE.md`](CLAUDE.md) resume las reglas para trabajar con Claude Code.
+cd frontend && npm install && npm run dev  # app en :5173 (reenvía /api al backend)
+```
+
+Pruebas y lint:
+
+```bash
+cd backend && ruff check . && pytest
+cd frontend && npm run lint && npm test && npm run build
+```
+
+## Reglas
+
+- Los secretos solo van en variables de entorno del backend; nunca en el repo ni en el frontend.
+- Toda consulta filtra por el usuario de la sesión; un recurso ajeno responde 404.
+- Nunca se desarrolla ni se prueba contra la base de datos de producción.

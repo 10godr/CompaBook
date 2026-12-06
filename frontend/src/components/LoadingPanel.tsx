@@ -13,7 +13,7 @@ interface Props {
 }
 
 // Ocupa el lugar de la ficha mientras se genera: barra de etapas, el paso actual en texto y un
-// esqueleto con la forma de la ficha (design.md §7).
+// esqueleto con la forma de la ficha.
 export default function LoadingPanel({ stage, attempts, slow }: Props) {
   const { t } = useTranslation()
   const currentIndex = STAGES.indexOf(stage)

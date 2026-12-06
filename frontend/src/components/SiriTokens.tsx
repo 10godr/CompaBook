@@ -20,7 +20,7 @@ interface ApiToken {
 
 const NAME_MAX = 60
 
-// Ajustes → «Atajo de Siri» (design.md §7): crear un token, verlo una sola vez y revocarlo.
+// Ajustes → «Atajo de Siri»: crear un token, verlo una sola vez y revocarlo.
 export default function SiriTokens() {
   const { t, i18n } = useTranslation()
   const { user } = useAuth()

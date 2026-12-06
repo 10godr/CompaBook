@@ -1,4 +1,4 @@
-"""Tokens personales y captura por Siri (diseno-tecnico.md §2.4, §7 «Siri»; contexto.md §5.4)."""
+"""Tokens personales y captura por Siri."""
 
 import uuid
 from datetime import datetime, timedelta

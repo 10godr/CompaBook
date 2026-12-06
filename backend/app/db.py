@@ -10,7 +10,7 @@ from app.config import get_settings
 
 
 class Base(DeclarativeBase):
-    # Todas las fechas son timestamptz en UTC (diseno-tecnico.md §3).
+    # Todas las fechas son timestamptz en UTC.
     type_annotation_map = {datetime: DateTime(timezone=True)}
 
 
