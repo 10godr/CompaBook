@@ -31,11 +31,20 @@ describe('guardas de ruta', () => {
     await waitFor(() => expect(pathname()).toBe('/'))
   })
 
-  it('una ruta que no existe lleva al inicio', async () => {
+  it('una ruta que no existe enseña la página 404 sin sesión', async () => {
     mockApi(anonymous)
     renderApp('/no-existe')
-    await homeHeading()
-    expect(pathname()).toBe('/bienvenida')
+    expect(await screen.findByRole('heading', { name: /no está en el cuaderno/ })).toBeInTheDocument()
+    expect(pathname()).toBe('/no-existe')
+    expect(screen.getByRole('link', { name: 'Ir a CompaBook' })).toHaveAttribute('href', '/')
+  })
+
+  it('con sesión, la 404 lleva al inicio', async () => {
+    mockApi({ 'GET /me': { body: { user: ANA } } })
+    const { user } = renderApp('/cuaderno/a/b/c')
+    await user.click(await screen.findByRole('link', { name: 'Volver al inicio' }))
+    await appHomeHeading()
+    expect(pathname()).toBe('/')
   })
 })
 

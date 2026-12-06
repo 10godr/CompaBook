@@ -1,5 +1,5 @@
 import { lazy, Suspense, type ComponentType } from 'react'
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Route, Routes } from 'react-router-dom'
 
 import AuthProvider from './auth/AuthProvider'
 import { PublicOnly, RequireAuth } from './auth/guards'
@@ -33,6 +33,7 @@ const Concept = page(() => import('./pages/Concept'))
 const ForgotPassword = page(() => import('./pages/ForgotPassword'))
 const Legal = page(() => import('./pages/Legal'))
 const Login = page(() => import('./pages/Login'))
+const NotFound = page(() => import('./pages/NotFound'))
 const Notebook = page(() => import('./pages/Notebook'))
 const Register = page(() => import('./pages/Register'))
 const ResetPassword = page(() => import('./pages/ResetPassword'))
@@ -74,7 +75,9 @@ function App() {
             <Route path="legal/:doc" element={<Legal />} />
           </Route>
 
-          <Route path="*" element={<Navigate to="/" replace />} />
+          <Route element={<AuthLayout />}>
+            <Route path="*" element={<NotFound />} />
+          </Route>
         </Routes>
         </Suspense>
       </AuthProvider>

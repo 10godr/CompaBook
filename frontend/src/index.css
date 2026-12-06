@@ -2292,3 +2292,58 @@ h2 {
 .terms-links a {
   color: var(--accent-text);
 }
+
+/* Página 404: el logo hace de «0». */
+.not-found {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-5);
+  padding-top: 6vh;
+}
+
+.not-found-code {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-strong);
+  font-size: clamp(5rem, 4rem + 6vw, 7.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.06em;
+}
+
+.not-found-logo {
+  animation: not-found-tilt 3.2s var(--ease-out) 600ms infinite;
+}
+
+@keyframes not-found-tilt {
+  0%,
+  70%,
+  100% {
+    transform: rotate(0);
+  }
+  78% {
+    transform: rotate(-14deg);
+  }
+  88% {
+    transform: rotate(8deg);
+  }
+}
+
+.not-found-text {
+  margin: 0;
+  max-width: 40ch;
+  color: var(--text-muted);
+  font-size: var(--text-body-lg);
+}
+
+.not-found-action {
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.not-found-action svg {
+  width: 18px;
+  height: 18px;
+}
