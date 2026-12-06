@@ -15,15 +15,18 @@ export default function Home() {
 
   return (
     <>
-      <h1>
-        {t('home.titleLine1')}
-        <br />
-        <span className="headline-muted">{t('home.titleLine2')}</span>
-      </h1>
+      <div className="home-hero">
+        <h1 className="home-title">
+          {t('home.hello.before')}
+          <span className="marker">{t('home.hello.mark')}</span>
+          {t('home.hello.after')}
+        </h1>
+        <p className="home-sub">{t('home.subtitle')}</p>
+        <AddConcept usage={usage} onLimitReached={() => void refresh()} />
+      </div>
 
-      <AddConcept usage={usage} onLimitReached={() => void refresh()} />
-
-      <section className="stack" aria-labelledby="recent-title">
+      {/* En escritorio la barra lateral ya enseña los conceptos: aquí solo en tablet y celular. */}
+      <section className="stack home-recent" aria-labelledby="recent-title">
         <h2 id="recent-title">{t('home.recent')}</h2>
         {recent.status === 'error' ? (
           <p className="alert alert-error" role="alert">

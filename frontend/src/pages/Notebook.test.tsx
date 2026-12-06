@@ -95,7 +95,7 @@ describe('Cuaderno: búsqueda', () => {
     await waitFor(() => expect(screen.queryByRole('link', { name: /Docker/ })).toBeNull())
     expect(screen.getByRole('link', { name: /CI\/CD/ })).toBeInTheDocument()
     // No se buscó por cada tecla: solo la lista inicial y la búsqueda final.
-    expect(calls.filter((call) => call.path.startsWith('/concepts?'))).toHaveLength(2)
+    expect(calls.filter((call) => call.path.startsWith(LIST))).toHaveLength(2)
   })
 
   it('al borrar la búsqueda vuelve la lista completa', async () => {

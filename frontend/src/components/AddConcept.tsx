@@ -1,3 +1,4 @@
+import { ArrowUpIcon } from '@phosphor-icons/react'
 import { useId, useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
@@ -16,7 +17,7 @@ interface Props {
   onLimitReached: () => void
 }
 
-// Campo para añadir un concepto (design.md §7). Al guardarlo se abre su ficha, que es la que
+// Caja para añadir un concepto (design.md §8): vidrio con el botón de enviar dentro. Al guardarlo se abre su ficha, que es la que
 // pone en marcha la generación y muestra el panel de carga.
 export default function AddConcept({ usage, onLimitReached }: Props) {
   const { t } = useTranslation()
@@ -46,13 +47,13 @@ export default function AddConcept({ usage, onLimitReached }: Props) {
 
   return (
     <form className="add-form" onSubmit={submit} noValidate>
-      <label className="field-label" htmlFor={inputId}>
+      <label className="visually-hidden" htmlFor={inputId}>
         {t('home.add.label')}
       </label>
-      <div className="add-row">
+      <div className="composer">
         <input
           id={inputId}
-          className="input input-lg"
+          className="composer-input"
           value={text}
           maxLength={TITLE_MAX}
           placeholder={t('home.add.placeholder')}
@@ -60,8 +61,13 @@ export default function AddConcept({ usage, onLimitReached }: Props) {
           enterKeyHint="send"
           onChange={(event) => setText(event.target.value)}
         />
-        <button type="submit" className="btn btn-primary" disabled={!title || busy || limitReached}>
-          {t('home.add.submit')}
+        <button
+          type="submit"
+          className="composer-send"
+          aria-label={t('home.add.submit')}
+          disabled={!title || busy || limitReached}
+        >
+          <ArrowUpIcon aria-hidden="true" weight="bold" />
         </button>
       </div>
       {text.length >= COUNTER_FROM ? (

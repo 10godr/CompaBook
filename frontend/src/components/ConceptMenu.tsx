@@ -1,4 +1,4 @@
-import { MoreHorizontal } from 'lucide-react'
+import { DotsThreeIcon as MoreHorizontal } from '@phosphor-icons/react'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 

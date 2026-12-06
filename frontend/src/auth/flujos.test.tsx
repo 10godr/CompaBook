@@ -5,6 +5,7 @@ import { ANA, anonymous, apiError, mockApi } from '../test/mockApi'
 import { renderApp } from '../test/render'
 
 const homeHeading = () => screen.findByRole('heading', { name: /Entiende cualquier concepto/ })
+const appHomeHeading = () => screen.findByRole('heading', { name: /Qué quieres entender hoy/ })
 const pathname = () => window.location.pathname
 const alertText = async () => (await screen.findByRole('alert')).textContent
 
@@ -26,7 +27,7 @@ describe('guardas de ruta', () => {
   it('con sesión, las pantallas de acceso llevan al inicio', async () => {
     mockApi({ 'GET /me': { body: { user: ANA } } })
     renderApp('/entrar')
-    await homeHeading()
+    await appHomeHeading()
     await waitFor(() => expect(pathname()).toBe('/'))
   })
 
