@@ -120,7 +120,7 @@
       "title": "Siri shortcut",
       "description": "Create a token so the “Add to Compa Book” shortcut can save concepts by voice.",
       "guideLink": "How to create the shortcut",
-      "name": "Which device will you use it on?",
+      "name": "Token name",
       "nameRequired": "Type a name so you can recognize it.",
       "create": "Create token",
       "createdWarning": "Copy it now: it won't be shown again. It's the value of the shortcut's Authorization header. Anyone with it can add concepts to your Notebook, so don't share the shortcut.",
@@ -136,7 +136,7 @@
       "revokeText": "The “{{name}}” shortcut will stop working right away. This can't be undone.",
       "revoked": "Token revoked",
       "loadError": "We couldn't load your tokens.",
-      "nameHint": "It only helps you spot it in your list and revoke it if you change or lose that phone."
+      "nameHint": "It's the name you'll see for this token in your list, for example \"Ana's iPhone\". It helps you know which one to revoke if you change or lose your phone."
     }
   },
   "languages": {
