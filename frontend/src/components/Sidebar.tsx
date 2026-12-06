@@ -5,11 +5,10 @@ import { Link, NavLink, useLocation } from 'react-router-dom'
 
 import { useAuth } from '../auth/context'
 import { isActive, type ConceptSummary } from '../concepts/types'
-import { useConceptList } from '../concepts/useConceptList'
+import { useRecentConcepts } from '../concepts/recentContext'
 import { getThemePreference, setThemePreference } from '../theme'
 import Logo from './Logo'
 
-const RECENT = 30
 const DAY = 24 * 60 * 60 * 1000
 
 function startOfDay(date: Date) {
@@ -31,8 +30,9 @@ function groupByDate(items: ConceptSummary[], language: string, labels: { today:
       label = new Intl.DateTimeFormat(language, { month: 'long', year: sameYear ? undefined : 'numeric' }).format(created)
       label = label.charAt(0).toUpperCase() + label.slice(1)
     }
-    const last = groups[groups.length - 1]
-    if (last?.label === label) last.items.push(item)
+    // Un grupo por etiqueta aunque la lista llegue desordenada.
+    const group = groups.find((existing) => existing.label === label)
+    if (group) group.items.push(item)
     else groups.push({ label, items: [item] })
   }
   return groups
@@ -54,7 +54,7 @@ export default function Sidebar({ collapsed, onToggleCollapsed }: Props) {
   const { t, i18n } = useTranslation()
   const { user } = useAuth()
   const { pathname } = useLocation()
-  const list = useConceptList('', RECENT)
+  const list = useRecentConcepts()
   const [theme, setTheme] = useState(currentTheme)
   const reload = list.reload
 

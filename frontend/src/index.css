@@ -229,7 +229,9 @@ h2 {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *,
+  *::before,
+  *::after {
     transition: none !important;
     animation: none !important;
   }
@@ -648,10 +650,22 @@ h2 {
 @media (prefers-reduced-transparency: reduce) {
   .side,
   .topbar,
-  .composer {
+  .composer,
+  .toast,
+  .input-wrap .search-input,
+  .btn-secondary,
+  .btn-outline,
+  .btn-glass {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
     background: var(--bg-side);
+  }
+
+  .scrim,
+  .modal-backdrop,
+  .video-play {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 }
 
@@ -682,30 +696,8 @@ h2 {
   font-weight: 600;
 }
 
-.select {
-  min-height: 44px;
-  padding: 0 var(--space-8) 0 var(--space-4);
-  background: var(--bg-raised) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='%23a3a3a3'%3E%3Cpath d='M213.66 101.66l-80 80a8 8 0 0 1-11.32 0l-80-80a8 8 0 0 1 11.32-11.32L128 164.69l74.34-74.35a8 8 0 0 1 11.32 11.32Z'/%3E%3C/svg%3E") no-repeat right 12px center / 14px;
-  color: var(--text-strong);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-control);
-  font: inherit;
-  font-weight: 500;
-  appearance: none;
-  -webkit-appearance: none;
-  cursor: pointer;
-  transition: border-color 150ms ease, background-color 150ms ease;
-}
 
-.select:focus-visible {
-  border-color: var(--accent);
-}
 
-@media (hover: hover) and (pointer: fine) {
-  .select:hover {
-    background-color: var(--bg-floating);
-  }
-}
 
 /* Ajustes: idioma y tema como filas (etiqueta a la izquierda, opción a la derecha). */
 .settings-prefs {
@@ -730,9 +722,6 @@ h2 {
   font-weight: 600;
 }
 
-.setting-row .select {
-  min-width: 140px;
-}
 
 /* Recordatorios (design.md §7): chips redondos de los días y hora nativa. */
 .days {
@@ -842,9 +831,6 @@ h2 {
   gap: var(--space-3);
 }
 
-.select-small {
-  min-height: var(--touch-min);
-}
 
 .muted {
   margin: 0;
@@ -877,6 +863,10 @@ h2 {
   background: var(--bg-canvas);
 }
 
+.page-loading {
+  min-height: 50vh;
+}
+
 /* Pantallas sin sesión: marca y selector de idioma arriba, contenido centrado. */
 .auth-page {
   min-height: 100dvh;
@@ -892,11 +882,6 @@ h2 {
   padding: calc(var(--space-3) + env(safe-area-inset-top)) var(--space-4) var(--space-3);
 }
 
-.brand {
-  color: var(--text-strong);
-  font-weight: 700;
-  text-decoration: none;
-}
 
 .auth-main {
   width: 100%;
@@ -945,10 +930,6 @@ h2 {
   gap: var(--space-3);
 }
 
-.stack-small {
-  gap: 0;
-  align-items: flex-start;
-}
 
 /* Campos (design.md §7): fondo elevado, borde de control, 48px de alto y 16px de texto. */
 .field {

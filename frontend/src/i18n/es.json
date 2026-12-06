@@ -1,7 +1,5 @@
 {
   "nav": {
-    "home": "Inicio",
-    "notebook": "Cuaderno",
     "settings": "Ajustes",
     "label": "Navegación principal"
   },
@@ -10,7 +8,6 @@
       "label": "¿Qué concepto quieres entender?",
       "placeholder": "Por ejemplo: CI/CD",
       "submit": "Añadir",
-      "usage": "{{used}} de {{limit}} conceptos hoy",
       "limitReached": "Llegaste al límite de hoy. Mañana podrás añadir más."
     },
     "recent": "Últimos conceptos",
