@@ -1,4 +1,4 @@
-import { ListIcon, PlusIcon } from '@phosphor-icons/react'
+import { PlusIcon } from '@phosphor-icons/react'
 import { useEffect, useState, type MouseEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, Outlet } from 'react-router-dom'
@@ -53,7 +53,10 @@ export default function Layout() {
             aria-expanded={open}
             onClick={() => setOpen(true)}
           >
-            <ListIcon aria-hidden="true" />
+            {/* Menú propio: dos rayas, la de abajo más corta. */}
+            <svg className="menu-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 9h16M4 15h10" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+            </svg>
           </button>
           <Link to="/" className="side-logo">
             <Logo size={28} className="logo" />

@@ -80,13 +80,8 @@ export default function AddConcept({ usage, onLimitReached }: Props) {
           {error}
         </p>
       ) : null}
-      {usage ? (
-        <p className="hint">
-          {limitReached
-            ? t('home.add.limitReached')
-            : t('home.add.usage', { used: usage.concepts_today, limit: usage.daily_limit })}
-        </p>
-      ) : null}
+      {/* El límite no se enseña mientras no se alcanza (decisión de Seven, 2026-12-05). */}
+      {limitReached ? <p className="hint">{t('home.add.limitReached')}</p> : null}
     </form>
   )
 }
