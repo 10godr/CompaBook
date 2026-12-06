@@ -26,7 +26,7 @@ function renderBlock(block: Block, index: number) {
   )
 }
 
-// Privacidad, cookies y términos (diseño técnico §10). Se ven con y sin sesión.
+// Privacidad, cookies y términos. Se ven con y sin sesión.
 export default function Legal() {
   const { t, i18n } = useTranslation()
   const { doc } = useParams()

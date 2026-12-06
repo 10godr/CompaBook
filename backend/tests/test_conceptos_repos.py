@@ -326,7 +326,7 @@ def test_la_ficha_guarda_el_codigo_de_ejemplo(orm: DbSession) -> None:
 
 
 def test_la_ficha_no_tiene_ninguna_columna_de_usuario() -> None:
-    """Una ficha compartida no puede llevar datos de nadie (contexto.md §10.12)."""
+    """Una ficha compartida no puede llevar datos de nadie."""
     columns = set(ConceptCard.__table__.columns.keys())
     assert not columns & {"user_id", "title", "email", "concept_id"}
 

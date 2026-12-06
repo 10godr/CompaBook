@@ -15,7 +15,7 @@ interface Props<T extends string> {
   small?: boolean
 }
 
-// Selector segmentado de vidrio (design.md §8): sustituye al <select> nativo, que en el iPhone
+// Selector segmentado de vidrio: sustituye al <select> nativo, que en el iPhone
 // abre la rueda del sistema. Son radios nativos, así que el teclado y los lectores funcionan solos.
 export default function Segmented<T extends string>({ label, labelledBy, value, options, onChange, small }: Props<T>) {
   const name = useId()

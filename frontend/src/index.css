@@ -1,4 +1,4 @@
-/* Tokens de docs/design.md §10 (paleta Brasa). Los componentes solo usan tokens, nunca colores sueltos. */
+/* Tokens de diseño (paleta Brasa). Los componentes solo usan tokens, nunca colores sueltos. */
 :root,
 :root[data-theme='dark'] {
   --bg-canvas: #0b0b0c;
@@ -237,7 +237,7 @@ h2 {
   }
 }
 
-/* Estructura con sesión (design.md §7): barra lateral en escritorio; barra superior y hoja en móvil. */
+/* Estructura con sesión: barra lateral en escritorio; barra superior y hoja en móvil. */
 .shell {
   --side-w: 280px;
   min-height: 100dvh;
@@ -669,7 +669,7 @@ h2 {
   }
 }
 
-/* Titular a dos tonos (design.md §4) */
+/* Titular a dos tonos */
 .headline-muted {
   color: var(--text-muted);
 }
@@ -681,7 +681,7 @@ h2 {
   overflow-wrap: anywhere;
 }
 
-/* Ajustes y guía: secciones separadas por una línea fina, sin cajas (design.md §8). */
+/* Ajustes y guía: secciones separadas por una línea fina, sin cajas. */
 .card {
   padding: var(--space-6) 0 0;
   border-top: 1px solid var(--border);
@@ -723,7 +723,7 @@ h2 {
 }
 
 
-/* Recordatorios (design.md §7): chips redondos de los días y hora nativa. */
+/* Recordatorios: chips redondos de los días y hora nativa. */
 .days {
   margin: 0;
   padding: 0;
@@ -931,7 +931,7 @@ h2 {
 }
 
 
-/* Campos (design.md §7): fondo elevado, borde de control, 48px de alto y 16px de texto. */
+/* Campos: fondo elevado, borde de control, 48px de alto y 16px de texto. */
 .field {
   display: flex;
   flex-direction: column;
@@ -1075,7 +1075,7 @@ h2 {
   text-align: center;
 }
 
-/* Botones (design.md §7): 44 px de alto mínimo, 16 px de texto y peso 500. */
+/* Botones: 44 px de alto mínimo, 16 px de texto y peso 500. */
 .btn {
   min-height: var(--touch-min);
   padding: 0 var(--space-4);
@@ -1113,7 +1113,7 @@ h2 {
   background: var(--accent-hover);
 }
 
-/* Vidrio líquido (design.md §8): fondo translúcido desenfocado, borde de luz arriba, brillo que
+/* Vidrio líquido: fondo translúcido desenfocado, borde de luz arriba, brillo que
    sigue al puntero (--gx/--gy, js/glass.ts) y presión que hunde. Aproximación web, no el material
    oficial de Apple. */
 .btn-secondary,
@@ -1391,7 +1391,7 @@ h2 {
   height: 20px;
 }
 
-/* Inicio (design.md §8): saludo con subrayado de marcador y caja de vidrio. */
+/* Inicio: saludo con subrayado de marcador y caja de vidrio. */
 .home-hero {
   display: flex;
   flex-direction: column;
@@ -1822,7 +1822,7 @@ h2 {
   }
 }
 
-/* Código del ejemplo: fondo del lienzo en oscuro y elevado en claro (design.md §7). */
+/* Código del ejemplo: fondo del lienzo en oscuro y elevado en claro. */
 .code-block {
   background: var(--bg-canvas);
   border: 1px solid var(--border);
@@ -1993,7 +1993,7 @@ h2 {
   }
 }
 
-/* Videos de la ficha: dos en fila en escritorio y apiladas en móvil (design.md §7). */
+/* Videos de la ficha: dos en fila en escritorio y apiladas en móvil. */
 .videos {
   margin: 0;
   padding: 0;
@@ -2098,7 +2098,7 @@ h2 {
   font-size: var(--text-caption);
 }
 
-/* Textos legales (diseño técnico §10): lectura cómoda, índice fijo en escritorio. */
+/* Textos legales: lectura cómoda, índice fijo en escritorio. */
 .auth-main-wide {
   max-width: 1080px;
 }

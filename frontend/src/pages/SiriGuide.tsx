@@ -6,7 +6,7 @@ export const SHORTCUT_NAME = 'Añadir a Compa Book'
 // Atajo ya hecho, compartido por iCloud. Al instalarlo, iOS pide el token (pregunta de importación).
 export const SHORTCUT_URL = 'https://www.icloud.com/shortcuts/7c4b8261912f4cafbb8138fab4f6567f'
 
-// Guía para instalar el atajo de Siri ya hecho (contexto.md §5.4). La versión manual se quitó
+// Guía para instalar el atajo de Siri ya hecho. La versión manual se quitó
 // el 2026-12-05: con el enlace de iCloud basta.
 export default function SiriGuide() {
   const { t } = useTranslation()

@@ -1,4 +1,4 @@
-"""Contraseñas, tokens de sesión y códigos por correo (diseno-tecnico.md §2)."""
+"""Contraseñas, tokens de sesión y códigos por correo."""
 
 import hashlib
 import hmac

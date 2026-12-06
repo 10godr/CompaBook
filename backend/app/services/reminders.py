@@ -1,4 +1,4 @@
-"""Ajustes de recordatorio y dispositivos suscritos (diseno-tecnico.md §4.6 y §7)."""
+"""Ajustes de recordatorio y dispositivos suscritos."""
 
 import logging
 import re
@@ -172,7 +172,7 @@ def public_key() -> str:
     return key
 
 
-# --- El reloj de recordatorios (diseno-tecnico.md §4.6) --------------------------------------
+# --- El reloj de recordatorios --------------------------------------
 
 
 def reminder_day(candidate: DueCandidate, now: datetime) -> tuple[date, datetime] | None:

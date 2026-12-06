@@ -13,7 +13,7 @@ function resolvedTheme(preference: ThemePreference): 'dark' | 'light' {
   return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
 }
 
-// Con «sistema» no se pone data-theme y manda prefers-color-scheme (design.md §2).
+// Con «sistema» no se pone data-theme y manda prefers-color-scheme.
 export function applyTheme(preference: ThemePreference): void {
   const root = document.documentElement
   if (preference === 'system') root.removeAttribute('data-theme')

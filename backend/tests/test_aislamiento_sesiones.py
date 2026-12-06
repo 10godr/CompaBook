@@ -1,4 +1,4 @@
-"""Aislamiento entre usuarios (contexto.md §10.5): nadie ve ni toca datos ajenos."""
+"""Aislamiento entre usuarios: nadie ve ni toca datos ajenos."""
 
 import uuid
 from datetime import UTC, datetime, timedelta

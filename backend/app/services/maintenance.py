@@ -1,4 +1,4 @@
-"""Limpieza programada (diseno-tecnico.md §4.4). La dispara pg_cron una vez al día."""
+"""Limpieza programada. La dispara pg_cron una vez al día."""
 
 from datetime import datetime, timedelta
 

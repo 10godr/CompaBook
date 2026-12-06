@@ -1,4 +1,4 @@
-"""Envío de notificaciones push (diseno-tecnico.md §1.6).
+"""Envío de notificaciones push.
 
 El envío va detrás de `PushProvider`: en producción lo hace `WebPushProvider` (pywebpush, claves
 VAPID) y en los tests una implementación falsa. Nunca se registra el endpoint, las claves ni el

@@ -1,4 +1,4 @@
-"""Conceptos, fichas compartidas y cola de trabajos (diseno-tecnico.md §3)."""
+"""Conceptos, fichas compartidas y cola de trabajos."""
 
 import uuid
 from datetime import datetime
@@ -51,7 +51,7 @@ class ConceptCard(Base):
 class ConceptAlias(Base):
     """«integracion continua» → la ficha `ci-cd`. Compartida: no guarda a ningún usuario.
 
-    Sirve para no llamar a Gemini con un texto que ya se vio (diseno-tecnico.md §5.5). Si la ficha
+    Sirve para no llamar a Gemini con un texto que ya se vio. Si la ficha
     se borra, sus alias se borran con ella.
     """
 

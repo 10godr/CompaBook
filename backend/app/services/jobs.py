@@ -1,4 +1,4 @@
-"""El trabajador de fichas y videos (diseno-tecnico.md §4.3 y §4.4).
+"""El trabajador de fichas y videos.
 
 Lo comparten `POST /concepts/{id}/process` (el usuario, al momento) y `POST /internal/jobs` (el
 reloj): hacen exactamente lo mismo y solo cambia quién lo pide. Nunca se mantiene abierta una
@@ -117,7 +117,7 @@ def run_job(
         video_result = "error"
     repository.complete_job(concept_id, moment())
     db.commit()
-    # Solo contadores: nada del título ni de la respuesta (diseno-tecnico.md §5.5).
+    # Solo contadores: nada del título ni de la respuesta.
     logger.info("trabajo terminado alias=%s videos=%s", alias_result, video_result)
     return job_state(concepts.reload_concept(repository, concept_id), moment()), True
 
