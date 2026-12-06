@@ -228,7 +228,8 @@
       "push_unavailable": "Las notificaciones no están disponibles ahora mismo.",
       "no_devices": "Activa las notificaciones en este dispositivo primero.",
       "too_many_tokens": "Ya tienes 5 tokens. Revoca alguno para crear otro."
-    }
+    },
+    "readThem": "Léelos aquí:"
   },
   "common": {
     "loading": "Cargando…"
@@ -308,5 +309,14 @@
     "empty": "Aún no tienes conceptos.",
     "loadError": "No pudimos cargar tus conceptos.",
     "retry": "Volver a cargar tus conceptos"
+  },
+  "legal": {
+    "title": "Legal",
+    "label": "Textos legales",
+    "privacidad": "Privacidad",
+    "cookies": "Cookies",
+    "terminos": "Términos",
+    "updated": "Actualizado el {{date}}",
+    "index": "En esta página"
   }
 }

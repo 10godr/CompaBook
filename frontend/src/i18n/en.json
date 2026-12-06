@@ -228,7 +228,8 @@
       "push_unavailable": "Notifications aren't available right now.",
       "no_devices": "Turn on notifications on this device first.",
       "too_many_tokens": "You already have 5 tokens. Revoke one to create another."
-    }
+    },
+    "readThem": "Read them here:"
   },
   "common": {
     "loading": "Loading…"
@@ -308,5 +309,14 @@
     "empty": "You don't have any concepts yet.",
     "loadError": "We couldn't load your concepts.",
     "retry": "Reload your concepts"
+  },
+  "legal": {
+    "title": "Legal",
+    "label": "Legal texts",
+    "privacidad": "Privacy",
+    "cookies": "Cookies",
+    "terminos": "Terms",
+    "updated": "Updated {{date}}",
+    "index": "On this page"
   }
 }
