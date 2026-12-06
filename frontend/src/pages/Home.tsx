@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom'
 
 import AddConcept from '../components/AddConcept'
 import ConceptRow from '../components/ConceptRow'
-import { useConceptList } from '../concepts/useConceptList'
+import { useRecentConcepts } from '../concepts/recentContext'
 import { useUsage } from '../concepts/useUsage'
 
 const RECENT = 5
@@ -12,7 +12,8 @@ const RECENT = 5
 export default function Home() {
   const { t } = useTranslation()
   const { usage, refresh } = useUsage()
-  const recent = useConceptList('', RECENT)
+  const recent = useRecentConcepts()
+  const items = recent.items.slice(0, RECENT)
 
   return (
     <>
@@ -36,10 +37,10 @@ export default function Home() {
               {t('notebook.retry')}
             </button>
           </p>
-        ) : recent.items.length > 0 ? (
+        ) : items.length > 0 ? (
           <>
             <ul className="concept-list">
-              {recent.items.map((concept) => (
+              {items.map((concept) => (
                 <ConceptRow key={concept.id} concept={concept} />
               ))}
             </ul>

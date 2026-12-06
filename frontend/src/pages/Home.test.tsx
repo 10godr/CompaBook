@@ -12,11 +12,11 @@ describe('Inicio: añadir un concepto', () => {
   it('muestra el campo y los últimos conceptos, sin enseñar el límite', async () => {
     mockApi({
       'GET /me': me(3, 30),
-      'GET /concepts?limit=5': page([summary({ id: 'a', title: 'Docker' }), summary({ id: 'b', title: 'Redis' })]),
+      'GET /concepts?limit=30': page([summary({ id: 'a', title: 'Docker' }), summary({ id: 'b', title: 'Redis' })]),
     })
     renderApp('/')
     expect(await screen.findByLabelText('¿Qué concepto quieres entender?')).toBeInTheDocument()
-    const links = await screen.findAllByRole('link', { name: /Docker|Redis/ })
+    const links = await within(await screen.findByRole('main')).findAllByRole('link', { name: /Docker|Redis/ })
     expect(links.map((link) => link.getAttribute('href'))).toEqual(['/cuaderno/a', '/cuaderno/b'])
     expect(screen.getByRole('link', { name: 'Ver todo el Cuaderno' })).toHaveAttribute('href', '/cuaderno')
     expect(screen.queryByText(/conceptos hoy/)).not.toBeInTheDocument()
@@ -26,7 +26,7 @@ describe('Inicio: añadir un concepto', () => {
     let generated = false
     const calls = mockApi({
       'GET /me': me(),
-      'GET /concepts?limit=5': nobody,
+      'GET /concepts?limit=30': nobody,
       'POST /concepts': { status: 201, body: { id: 'nuevo', status: 'pending' } },
       'GET /concepts/nuevo': () => ({ body: generated ? detail({ id: 'nuevo' }) : detail({ id: 'nuevo', status: 'pending', stage: 'queued', card: null }) }),
       'POST /concepts/nuevo/process': () => {
@@ -45,7 +45,7 @@ describe('Inicio: añadir un concepto', () => {
   })
 
   it('el botón está apagado sin texto o con solo espacios', async () => {
-    mockApi({ 'GET /me': me(), 'GET /concepts?limit=5': nobody })
+    mockApi({ 'GET /me': me(), 'GET /concepts?limit=30': nobody })
     const { user } = renderApp('/')
     const add = await screen.findByRole('button', { name: 'Añadir' })
     expect(add).toBeDisabled()
@@ -56,7 +56,7 @@ describe('Inicio: añadir un concepto', () => {
   })
 
   it('con el límite del día alcanzado no deja añadir y lo explica', async () => {
-    mockApi({ 'GET /me': me(30, 30), 'GET /concepts?limit=5': nobody })
+    mockApi({ 'GET /me': me(30, 30), 'GET /concepts?limit=30': nobody })
     const { user } = renderApp('/')
     await user.type(await screen.findByLabelText('¿Qué concepto quieres entender?'), 'Algo')
     expect(await screen.findByText('Llegaste al límite de hoy. Mañana podrás añadir más.')).toBeInTheDocument()
@@ -66,7 +66,7 @@ describe('Inicio: añadir un concepto', () => {
   it('si la API dice que se llegó al límite, lo muestra y vuelve a leer el uso', async () => {
     const calls = mockApi({
       'GET /me': me(29, 30),
-      'GET /concepts?limit=5': nobody,
+      'GET /concepts?limit=30': nobody,
       'POST /concepts': apiError(429, 'daily_limit_reached', { limit: 30, retry_after: 3600 }),
     })
     const { user } = renderApp('/')
@@ -78,7 +78,7 @@ describe('Inicio: añadir un concepto', () => {
   })
 
   it('el contador n/200 solo aparece cuando se acerca al tope', async () => {
-    mockApi({ 'GET /me': me(), 'GET /concepts?limit=5': nobody })
+    mockApi({ 'GET /me': me(), 'GET /concepts?limit=30': nobody })
     const { user } = renderApp('/')
     const field = await screen.findByLabelText('¿Qué concepto quieres entender?')
     expect(field).toHaveAttribute('maxlength', '200')
@@ -89,7 +89,7 @@ describe('Inicio: añadir un concepto', () => {
   })
 
   it('sin conceptos lo dice', async () => {
-    mockApi({ 'GET /me': me(), 'GET /concepts?limit=5': nobody })
+    mockApi({ 'GET /me': me(), 'GET /concepts?limit=30': nobody })
     renderApp('/')
     expect(await screen.findByText('Todavía no has añadido ninguno.')).toBeInTheDocument()
   })
@@ -97,10 +97,10 @@ describe('Inicio: añadir un concepto', () => {
   it('un título con etiquetas HTML se pinta literal', async () => {
     mockApi({
       'GET /me': me(),
-      'GET /concepts?limit=5': page([summary({ title: '<b>negrita</b> & <img src=x>' })]),
+      'GET /concepts?limit=30': page([summary({ title: '<b>negrita</b> & <img src=x>' })]),
     })
     const { container } = renderApp('/')
-    const link = await screen.findByRole('link', { name: /negrita/ })
+    const link = await within(await screen.findByRole('main')).findByRole('link', { name: /negrita/ })
     expect(within(link).getByText('<b>negrita</b> & <img src=x>')).toBeInTheDocument()
     expect(container.querySelector('b, img')).toBeNull()
   })

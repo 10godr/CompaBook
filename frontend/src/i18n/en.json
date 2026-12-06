@@ -1,7 +1,5 @@
 {
   "nav": {
-    "home": "Home",
-    "notebook": "Notebook",
     "settings": "Settings",
     "label": "Main navigation"
   },
@@ -10,7 +8,6 @@
       "label": "What concept do you want to understand?",
       "placeholder": "For example: CI/CD",
       "submit": "Add",
-      "usage": "{{used}} of {{limit}} concepts today",
       "limitReached": "You've reached today's limit. You can add more tomorrow."
     },
     "recent": "Recent concepts",

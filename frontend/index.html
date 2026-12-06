@@ -27,6 +27,8 @@
       #splash .name { font: 700 28px/1 'Figtree Variable', system-ui, sans-serif; letter-spacing: -0.025em; clip-path: inset(0 100% 0 0); animation: sp-reveal 0.7s cubic-bezier(0.23, 1, 0.32, 1) 0.35s forwards; }
       #splash .track { width: 120px; height: 3px; border-radius: 3px; background: rgba(128, 128, 128, 0.25); overflow: hidden; }
       #splash .track i { display: block; height: 100%; background: #fe5101; transform-origin: left; animation: sp-load 1.3s cubic-bezier(0.23, 1, 0.32, 1) 0.2s both; }
+      #splash .sp-msg { margin: 0; max-width: 260px; text-align: center; font: 500 15px/1.4 system-ui, sans-serif; opacity: 0.8; }
+      #splash .sp-retry { min-height: 44px; padding: 0 22px; border: 0; border-radius: 999px; background: #fe5101; color: #0b0b0c; font: 600 15px system-ui, sans-serif; cursor: pointer; }
       #splash.done { opacity: 0; filter: blur(8px); visibility: hidden; }
       @keyframes sp-pop { from { opacity: 0; transform: scale(0.8) rotate(-12deg); filter: blur(6px); } }
       @keyframes sp-reveal { to { clip-path: inset(0 0 0 0); } }
@@ -43,6 +45,28 @@
       </div>
     </div>
     <div id="root"></div>
+    <script>
+      // Red de seguridad: si la app no arranca en 12 s (sin red o con un error), la pantalla de
+      // carga no se queda para siempre: explica qué pasó y ofrece recargar.
+      setTimeout(function () {
+        var splash = document.getElementById('splash')
+        if (!splash || document.getElementById('root').childElementCount) return
+        var en = (localStorage.getItem('cb_language') || navigator.language || '').indexOf('en') === 0
+        var box = splash.querySelector('.in')
+        splash.removeAttribute('aria-hidden')
+        box.querySelector('.track').remove()
+        var text = document.createElement('p')
+        text.className = 'sp-msg'
+        text.setAttribute('role', 'alert')
+        text.textContent = en ? 'CompaBook could not load. Check your connection.' : 'No se pudo cargar CompaBook. Revisa tu conexión.'
+        var button = document.createElement('button')
+        button.type = 'button'
+        button.className = 'sp-retry'
+        button.textContent = en ? 'Try again' : 'Reintentar'
+        button.onclick = function () { location.reload() }
+        box.append(text, button)
+      }, 12000)
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

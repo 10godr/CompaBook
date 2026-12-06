@@ -1,3 +1,4 @@
+import { Suspense } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, Outlet } from 'react-router-dom'
 
@@ -28,7 +29,9 @@ export default function AuthLayout({ wide = false }: { wide?: boolean }) {
         />
       </header>
       <main className={wide ? 'auth-main auth-main-wide' : 'auth-main'}>
-        <Outlet />
+        <Suspense fallback={<div className="page-loading" role="status" aria-busy="true" />}>
+          <Outlet />
+        </Suspense>
       </main>
       {/* En las páginas legales ya están sus pestañas: el pie sobra. */}
       {wide ? null : (

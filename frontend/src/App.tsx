@@ -1,26 +1,50 @@
+import { lazy, Suspense, type ComponentType } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 
 import AuthProvider from './auth/AuthProvider'
 import { PublicOnly, RequireAuth } from './auth/guards'
 import AuthLayout from './components/AuthLayout'
-import Legal from './pages/Legal'
 import Layout from './components/Layout'
-import Concept from './pages/Concept'
-import ForgotPassword from './pages/ForgotPassword'
 import Home from './pages/Home'
-import Login from './pages/Login'
-import Notebook from './pages/Notebook'
-import Register from './pages/Register'
-import ResetPassword from './pages/ResetPassword'
-import Settings from './pages/Settings'
-import SiriGuide from './pages/SiriGuide'
-import Verify from './pages/Verify'
 import Welcome from './pages/Welcome'
+
+const RELOADED = 'cb_chunk_reload'
+
+// Cada pantalla se descarga al abrirla. Si falla porque hay una versión nueva publicada (los
+// archivos viejos ya no existen), se recarga la página una sola vez para traer la nueva.
+function page(load: () => Promise<{ default: ComponentType }>) {
+  return lazy(() =>
+    load()
+      .then((module) => {
+        sessionStorage.removeItem(RELOADED)
+        return module
+      })
+      .catch((error: unknown) => {
+        if (!sessionStorage.getItem(RELOADED)) {
+          sessionStorage.setItem(RELOADED, '1')
+          window.location.reload()
+        }
+        throw error
+      }),
+  )
+}
+
+const Concept = page(() => import('./pages/Concept'))
+const ForgotPassword = page(() => import('./pages/ForgotPassword'))
+const Legal = page(() => import('./pages/Legal'))
+const Login = page(() => import('./pages/Login'))
+const Notebook = page(() => import('./pages/Notebook'))
+const Register = page(() => import('./pages/Register'))
+const ResetPassword = page(() => import('./pages/ResetPassword'))
+const Settings = page(() => import('./pages/Settings'))
+const SiriGuide = page(() => import('./pages/SiriGuide'))
+const Verify = page(() => import('./pages/Verify'))
 
 function App() {
   return (
     <BrowserRouter>
       <AuthProvider>
+        <Suspense fallback={<div className="loading" role="status" aria-busy="true" />}>
         <Routes>
           {/* Sin sesión: si ya hay sesión, se va al inicio. */}
           <Route element={<PublicOnly />}>
@@ -52,6 +76,7 @@ function App() {
 
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
+        </Suspense>
       </AuthProvider>
     </BrowserRouter>
   )

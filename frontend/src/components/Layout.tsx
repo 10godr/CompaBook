@@ -1,8 +1,9 @@
 import { PlusIcon } from '@phosphor-icons/react'
-import { useEffect, useState, type MouseEvent } from 'react'
+import { Suspense, useEffect, useState, type MouseEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, Outlet, useLocation } from 'react-router-dom'
 
+import { RecentConceptsProvider } from '../concepts/recent'
 import Logo from './Logo'
 import Sidebar from './Sidebar'
 
@@ -39,6 +40,7 @@ export default function Layout() {
   }
 
   return (
+    <RecentConceptsProvider>
     <div className={`shell${collapsed ? ' is-collapsed' : ''}${open ? ' is-open' : ''}`}>
       <aside id="sidebar" className="side" aria-label={t('nav.label')} onClick={closeOnLink}>
         <Sidebar collapsed={collapsed} onToggleCollapsed={toggleCollapsed} />
@@ -76,9 +78,13 @@ export default function Layout() {
           </Link>
         </header>
         <main className="content">
-          <Outlet />
+          {/* Mientras llega el código de la pantalla, la barra lateral sigue en su sitio. */}
+          <Suspense fallback={<div className="page-loading" role="status" aria-busy="true" />}>
+            <Outlet />
+          </Suspense>
         </main>
       </div>
     </div>
+    </RecentConceptsProvider>
   )
 }

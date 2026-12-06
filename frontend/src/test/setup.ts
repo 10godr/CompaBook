@@ -1,8 +1,12 @@
 import '@testing-library/jest-dom/vitest'
-import { cleanup } from '@testing-library/react'
+import { cleanup, configure } from '@testing-library/react'
 import { afterEach, beforeEach, vi } from 'vitest'
 
 import { setLanguage } from '../i18n'
+
+// Con toda la suite en paralelo algunas pantallas tardan más de 1 s en aparecer en jsdom:
+// 3 s evitan fallos intermitentes sin esconder errores reales.
+configure({ asyncUtilTimeout: 3000 })
 
 beforeEach(() => {
   localStorage.clear()
