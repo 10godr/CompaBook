@@ -201,9 +201,9 @@ export default function Reminders() {
           <p className="muted">{t('common.loading')}</p>
         ) : (
           <>
-            <label className="check">
-              <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />
+            <label className="check check-switch">
               <span>{t('settings.reminders.enabled')}</span>
+              <input type="checkbox" role="switch" className="switch" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />
             </label>
 
             <div className="field">

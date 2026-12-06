@@ -1,7 +1,7 @@
 import { PlusIcon } from '@phosphor-icons/react'
 import { useEffect, useState, type MouseEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, Outlet } from 'react-router-dom'
+import { Link, Outlet, useLocation } from 'react-router-dom'
 
 import Logo from './Logo'
 import Sidebar from './Sidebar'
@@ -12,6 +12,8 @@ const COLLAPSED_KEY = 'cb_side_collapsed'
 // barra superior de vidrio y la lateral como hoja deslizante.
 export default function Layout() {
   const { t } = useTranslation()
+  const { pathname } = useLocation()
+  const onHome = pathname === '/'
   const [open, setOpen] = useState(false)
   const [collapsed, setCollapsed] = useState(() => localStorage.getItem(COLLAPSED_KEY) === '1')
 
@@ -62,7 +64,14 @@ export default function Layout() {
             <Logo size={28} className="logo" />
             <span className="wordmark">CompaBook</span>
           </Link>
-          <Link to="/" className="icon-button" aria-label={t('side.new')}>
+          {/* En Inicio ya está la caja para escribir: el «+» solo aparece en las demás pantallas. */}
+          <Link
+            to="/"
+            className={`icon-button topbar-new${onHome ? ' is-hidden' : ''}`}
+            aria-label={t('side.new')}
+            aria-hidden={onHome || undefined}
+            tabIndex={onHome ? -1 : undefined}
+          >
             <PlusIcon aria-hidden="true" />
           </Link>
         </header>
