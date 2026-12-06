@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { Link, Outlet } from 'react-router-dom'
 
 import { type Language, setLanguage } from '../i18n'
+import Logo from './Logo'
 
 const LANGUAGES: Language[] = ['es', 'en']
 
@@ -12,8 +13,9 @@ export default function AuthLayout() {
   return (
     <div className="auth-page">
       <header className="auth-header">
-        <Link to="/bienvenida" className="brand">
-          CompaBook
+        <Link to="/bienvenida" className="side-logo">
+          <Logo size={30} className="logo" />
+          <span className="wordmark">CompaBook</span>
         </Link>
         <div>
           <label className="visually-hidden" htmlFor="interface-language">

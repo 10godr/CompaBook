@@ -1,3 +1,4 @@
+import { PlayCircleIcon, PlayIcon } from '@phosphor-icons/react'
 import { useTranslation } from 'react-i18next'
 
 import type { Video } from '../concepts/types'
@@ -11,7 +12,10 @@ export default function VideoCards({ videos }: { videos: Video[] }) {
 
   return (
     <section className="ficha-section">
-      <h2>{t('concept.videos.title')}</h2>
+      <h2>
+        <PlayCircleIcon aria-hidden="true" />
+        {t('concept.videos.title')}
+      </h2>
       {videos.length === 0 ? (
         <p className="muted">{t('concept.videos.none')}</p>
       ) : (
@@ -24,7 +28,12 @@ export default function VideoCards({ videos }: { videos: Video[] }) {
                 target="_blank"
                 rel="noopener"
               >
-                <img className="video-thumb" src={video.thumbnail_url} alt="" loading="lazy" referrerPolicy="no-referrer" />
+                <span className="video-media">
+                  <img className="video-thumb" src={video.thumbnail_url} alt="" loading="lazy" referrerPolicy="no-referrer" />
+                  <span className="video-play" aria-hidden="true">
+                    <PlayIcon weight="fill" />
+                  </span>
+                </span>
                 <span className="video-title">{video.title}</span>
                 {video.channel ? <span className="video-channel">{video.channel}</span> : null}
               </a>
