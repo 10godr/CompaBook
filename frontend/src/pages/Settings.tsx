@@ -33,10 +33,11 @@ export default function Settings() {
     <>
       <h1>{t('settings.title')}</h1>
 
-      <div className="card">
-        <label className="field-label" htmlFor="language">
-          {t('settings.language')}
-        </label>
+      <div className="card settings-prefs">
+        <div className="setting-row">
+          <label className="setting-label" htmlFor="language">
+            {t('settings.language')}
+          </label>
         <select
           id="language"
           className="select"
@@ -48,13 +49,12 @@ export default function Settings() {
               {t(`languages.${language}`)}
             </option>
           ))}
-        </select>
-      </div>
-
-      <div className="card">
-        <label className="field-label" htmlFor="theme">
-          {t('settings.theme')}
-        </label>
+          </select>
+        </div>
+        <div className="setting-row">
+          <label className="setting-label" htmlFor="theme">
+            {t('settings.theme')}
+          </label>
         <select
           id="theme"
           className="select"
@@ -70,7 +70,8 @@ export default function Settings() {
               {t(`settings.themeOptions.${preference}`)}
             </option>
           ))}
-        </select>
+          </select>
+        </div>
       </div>
 
       <Reminders />

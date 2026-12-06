@@ -121,8 +121,12 @@ export default function SiriTokens() {
               value={name}
               maxLength={NAME_MAX}
               aria-invalid={formError ? true : undefined}
+              aria-describedby="token-name-hint"
               onChange={(event) => setName(event.target.value)}
             />
+            <p id="token-name-hint" className="hint">
+              {t('settings.siri.nameHint')}
+            </p>
           </div>
           {formError ? (
             <p className="alert alert-error" role="alert">

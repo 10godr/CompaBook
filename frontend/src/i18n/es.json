@@ -120,7 +120,7 @@
       "title": "Atajo de Siri",
       "description": "Crea un token para que el atajo «Añadir a Compa Book» guarde conceptos con la voz.",
       "guideLink": "Cómo crear el atajo",
-      "name": "Nombre del dispositivo",
+      "name": "¿En qué dispositivo lo usarás?",
       "nameRequired": "Escribe un nombre para reconocerlo.",
       "create": "Crear token",
       "createdWarning": "Cópialo ahora: no se volverá a mostrar. Es el valor de la cabecera Authorization del atajo. Quien lo tenga puede añadir conceptos a tu Cuaderno, así que no compartas el atajo.",
@@ -135,7 +135,8 @@
       "revokeTitle": "¿Revocar este token?",
       "revokeText": "El atajo de «{{name}}» dejará de funcionar al instante. No se puede deshacer.",
       "revoked": "Token revocado",
-      "loadError": "No pudimos cargar tus tokens."
+      "loadError": "No pudimos cargar tus tokens.",
+      "nameHint": "Solo sirve para reconocerlo en tu lista y revocarlo si cambias o pierdes ese teléfono."
     }
   },
   "languages": {

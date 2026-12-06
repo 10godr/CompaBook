@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, type ReactNode } from 'react'
+import { createPortal } from 'react-dom'
 
 interface Props {
   title: string
@@ -25,12 +26,14 @@ export default function ConfirmDialog({ title, onClose, children }: Props) {
     }
   }, [onClose])
 
-  return (
+  // Se pinta en <body>: así ninguna animación de la pantalla lo descoloca ni lo tapa la barra superior.
+  return createPortal(
     <div className="modal-backdrop">
       <div ref={dialog} className="modal" role="dialog" aria-modal="true" aria-labelledby={titleId}>
         <h2 id={titleId}>{title}</h2>
         {children}
       </div>
-    </div>
+    </div>,
+    document.body,
   )
 }
