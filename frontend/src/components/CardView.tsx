@@ -1,3 +1,4 @@
+import { CodeIcon, LightbulbIcon, TargetIcon } from '@phosphor-icons/react'
 import { useTranslation } from 'react-i18next'
 
 import type { ConceptDetail } from '../concepts/types'
@@ -15,19 +16,30 @@ export default function CardView({ concept }: { concept: ConceptDetail }) {
   return (
     <article className="ficha">
       <header className="ficha-header">
-        <h1>{card.canonical_title}</h1>
+        <h1>
+          <span className="marker">{card.canonical_title}</span>
+        </h1>
         {typedDiffers ? <p className="muted">{t('concept.youWrote', { title: concept.title })}</p> : null}
       </header>
       <section className="ficha-section">
-        <h2>{t('concept.sections.what_is')}</h2>
+        <h2>
+          <LightbulbIcon aria-hidden="true" />
+          {t('concept.sections.what_is')}
+        </h2>
         <p className="reading">{card.what_is}</p>
       </section>
       <section className="ficha-section">
-        <h2>{t('concept.sections.what_for')}</h2>
+        <h2>
+          <TargetIcon aria-hidden="true" />
+          {t('concept.sections.what_for')}
+        </h2>
         <p className="reading">{card.what_for}</p>
       </section>
       <section className="ficha-section">
-        <h2>{t('concept.sections.example')}</h2>
+        <h2>
+          <CodeIcon aria-hidden="true" />
+          {t('concept.sections.example')}
+        </h2>
         <p className="reading">{card.example}</p>
         {card.example_code ? <CodeBlock code={card.example_code} language={card.example_code_language} /> : null}
       </section>

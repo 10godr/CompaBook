@@ -62,7 +62,7 @@ export default function Notebook() {
       <h1>{t('notebook.title')}</h1>
 
       <div className="field">
-        <label className="field-label" htmlFor={searchId}>
+        <label className="visually-hidden" htmlFor={searchId}>
           {t('notebook.search')}
         </label>
         <div className="input-wrap search-wrap">
@@ -71,6 +71,7 @@ export default function Notebook() {
             id={searchId}
             type="search"
             className="input search-input"
+            placeholder={t('notebook.search')}
             value={text}
             maxLength={200}
             autoComplete="off"
@@ -88,7 +89,15 @@ export default function Notebook() {
         </p>
       ) : null}
 
-      {list.status === 'loading' && list.items.length === 0 ? <p className="muted">{t('common.loading')}</p> : null}
+      {list.status === 'loading' && list.items.length === 0 ? (
+        <div className="list-skeleton" aria-busy="true">
+          <span className="visually-hidden">{t('common.loading')}</span>
+          <i aria-hidden="true" />
+          <i aria-hidden="true" />
+          <i aria-hidden="true" />
+          <i aria-hidden="true" />
+        </div>
+      ) : null}
 
       {isEmpty && searching ? <p className="muted">{t('notebook.noResults', { query })}</p> : null}
 
